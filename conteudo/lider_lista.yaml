@@ -1,5 +1,4 @@
-# Pauta lider_lista: retrato do ranking coletado por gerar_lider.py (dado real da API do site).
-# Os números são os do dia da coleta; coletar de novo gera outro item.
+# Pauta lider_lista: retratos coletados do site por semanal.py/gerar_lider.py.
 pauta: lider_lista
 retratos:
 - id: nolan-2026-12-16
@@ -27,6 +26,37 @@ retratos:
     1º Interstellar
     2º The Dark Knight
     3º Inception
+
+    É o ranking de todo mundo, e ele muda a cada voto. Vote nos duelos do uchoose.net.
+
+    Fonte: TMDB (imagens e dados dos filmes)
+
+    #YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe
+- id: terror-2026-12-16
+  lista: terror
+  nome: Top Horror
+  grade: qui 17/12/2026, 12:00
+  coletado_em: '2026-12-16T16:14:04.787487-03:00'
+  total_duelos: 79
+  top:
+  - posicao: 1
+    titulo: Alien
+    poster: https://image.tmdb.org/t/p/w500/vfrQk5IPloGg1v9Rzbh2Eg3VGyM.jpg
+    duelos: 20
+  - posicao: 2
+    titulo: The Shining
+    poster: https://image.tmdb.org/t/p/w500/uAR0AWqhQL1hQa69UDEbb2rE5Wx.jpg
+    duelos: 21
+  - posicao: 3
+    titulo: Hereditary
+    poster: https://image.tmdb.org/t/p/w500/hjlZSXM86wJrfCv5VKfR5DI2VeU.jpg
+    duelos: 20
+  legenda: |-
+    Quem lidera o ranking de Top Horror agora?
+
+    1º Alien
+    2º The Shining
+    3º Hereditary
 
     É o ranking de todo mundo, e ele muda a cada voto. Vote nos duelos do uchoose.net.
 
