@@ -35,6 +35,20 @@ def get_falso(listas, rank, chamadas=None):
     return get
 
 
+def test_buscar_reaproveita_a_relacao_de_listas_ja_baixada():
+    chamadas = []
+    todas = [{"id": "nolan", "name": "Nolan Movies"}]
+    nome, _ = lider.buscar("nolan", get_falso([], ranking(), chamadas), todas=todas)
+    assert nome == "Nolan Movies" and chamadas == ["https://uchoose.net/api/lists/nolan/ranking"]
+
+
+def test_listas_com_erro_http_vira_erro_da_fonte():
+    def get(url, timeout):
+        return Resp([], erro=True)
+    with pytest.raises(fonte.ErroFonte, match="/api/lists em uchoose.net: HTTPError"):
+        lider.listas(get)
+
+
 def test_buscar_so_le_do_site_do_projeto():
     chamadas = []
     nome, r = lider.buscar("nolan", get_falso([{"id": "nolan", "name": "Nolan Movies"}], ranking(), chamadas))

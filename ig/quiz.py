@@ -7,7 +7,7 @@ import re
 from datetime import timedelta
 
 from . import config
-from .duelos import DIAS, FONTE, grade  # noqa: F401  (DIAS reexportado para os testes)
+from .duelos import FONTE, grade
 
 
 def letras(titulo):
@@ -27,7 +27,10 @@ def legenda(filme, diretor):
             f"{config.HASHTAGS}")
 
 
-def montar(candidata, inicio, cada_dias=7):
+CADA_DIAS = 6  # com duelos a cada 2 dias, o quiz do dia seguinte ao 1º duelo nunca cai em dia de duelo
+
+
+def montar(candidata, inicio, cada_dias=CADA_DIAS):
     """Um quiz por filme da candidata, um a cada `cada_dias` dias."""
     diretor = candidata["diretor"]["name"]
     lista = candidata["lista"]["id"]

@@ -41,6 +41,22 @@ def test_listas_novas_sao_as_sem_duelo_no_calendario():
     assert [c["lista"]["id"] for c in semanal.listas_novas([cand("a"), cand("b")], [d("x", "g") | {"lista": "a"}])] == ["b"]
 
 
+def test_calendario_olha_tambem_os_quizzes_existentes():
+    # quizzes duram mais que os duelos em listas pequenas: a lista nova começa depois dos dois
+    duelos_ex = [d("x", "dom 03/01/2027, 18:00")]
+    quizzes_ex = [{"id": "q", "lista": "l", "grade": "sab 30/01/2027, 19:00"}]
+    duelos, quizzes = semanal.calendario_da_lista(cand(), AGORA, duelos_ex, quizzes_ex)
+    assert duelos[0]["grade"] == "seg 01/02/2027, 18:00"
+    assert quizzes[0]["grade"] == "ter 02/02/2027, 19:00"
+
+
+def test_duas_listas_seguidas_nunca_dividem_dia_de_feed():
+    d1, q1 = semanal.calendario_da_lista(cand("a", 5), AGORA, [])
+    d2, q2 = semanal.calendario_da_lista(cand("b", 5), AGORA, d1, q1)
+    dias = [semanal.conteudo.parse_grade(x["grade"]).date() for x in d1 + q1 + d2 + q2]
+    assert len(dias) == len(set(dias))
+
+
 def test_calendario_da_lista_nova_comeca_depois_do_ultimo_duelo():
     existentes = [d("x", "dom 28/02/2027, 18:00")]
     duelos, quizzes = semanal.calendario_da_lista(cand(), AGORA, existentes)

@@ -26,35 +26,37 @@ def completar_calendario(t, dry):
     candidatas = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(CANDIDATAS.glob("*.json"))]
     d_yaml = yamlio.ler(DUELOS_YAML).get("duelos", [])
     q_yaml = yamlio.ler(QUIZ_YAML).get("quizzes", [])
+    alterados = []
     for c in semanal.listas_novas(candidatas, d_yaml):
-        novos_d, novos_q = semanal.calendario_da_lista(c, t, d_yaml)
+        novos_d, novos_q = semanal.calendario_da_lista(c, t, d_yaml, q_yaml)
         print(f"calendário: lista nova '{c['lista']['id']}' com {len(novos_d)} duelos e {len(novos_q)} quizzes, "
               f"de {novos_d[0]['grade']} a {novos_d[-1]['grade']}")
+        d_yaml = duelos.mesclar(d_yaml, novos_d)  # em memória nos dois modos, para o dry-run mostrar as datas reais
+        q_yaml = quiz.mesclar(q_yaml, novos_q)
         if dry:
             continue
-        d_yaml = duelos.mesclar(d_yaml, novos_d)
-        q_yaml = quiz.mesclar(q_yaml, novos_q)
+        alterados = [DUELOS_YAML, QUIZ_YAML]
         yamlio.gravar(DUELOS_YAML, "# Pauta duelo_filmes: gerado por semanal.py/gerar_duelos.py (fonte TMDB).\n",
                       {"pauta": "duelo_filmes", "duelos": d_yaml})
         yamlio.gravar(QUIZ_YAML, "# Pauta quiz_cena: gerado por semanal.py/gerar_quiz.py (fonte TMDB).\n",
                       {"pauta": "quiz_cena", "quizzes": q_yaml})
+    return alterados
 
 
-def coletar_lider(t, dias, dry, ocupados):
+def coletar_lider(t, dias, dry, ocupados, avisos):
     """Um 'quem lidera' por semana, na primeira lista do site com votos suficientes."""
     quando = semanal.proxima_lacuna(t, dias, ocupados)
     if not quando:
         print("lider_lista: sem dia livre na janela")
         return None
     try:
-        import requests
-        listas = requests.get(f"{lider.SITE}/api/lists", timeout=20).json()
-    except Exception as e:  # noqa: BLE001  (site fora do ar não derruba a rotina)
-        print(f"lider_lista: não li as listas do site ({type(e).__name__}); pulado")
+        listas = lider.listas()
+    except fonte.ErroFonte as e:  # site fora do ar: o quem lidera é opcional, mas o aviso aparece no Actions
+        avisos.append(f"lider_lista pulado: {e}")
         return None
     for lista_id in semanal.escolher_lista_lider([x["id"] for x in listas], t):
         try:
-            nome, ranking = lider.buscar(lista_id)
+            nome, ranking = lider.buscar(lista_id, todas=listas)
             item = lider.montar(lista_id, nome, ranking, quando)
         except fonte.ErroFonte as e:
             print(f"lider_lista: {lista_id} pulada ({e})")
@@ -66,7 +68,7 @@ def coletar_lider(t, dias, dry, ocupados):
                           "# Pauta lider_lista: retratos coletados do site por semanal.py/gerar_lider.py.\n",
                           {"pauta": "lider_lista", "retratos": retratos})
         print(f"lider_lista: {item['id']} ({item['total_duelos']} duelos)")
-        return item["id"]
+        return item["id"], config.RAIZ / "conteudo" / "lider_lista.yaml"
     print("lider_lista: nenhuma lista com votos suficientes; pulado")
     return None
 
@@ -79,14 +81,19 @@ def main():
     ap.add_argument("--dry-run", action="store_true", help="só mostra o plano")
     a = ap.parse_args()
     t = agora()
-    completar_calendario(t, a.dry_run)
+    alterados = completar_calendario(t, a.dry_run)
+    avisos = []
     existentes = {p.name for p in config.FILA.iterdir()} if config.FILA.exists() else set()
     plano = semanal.planejar(t, a.dias, yamlio.ler(DUELOS_YAML).get("duelos", []),
                              yamlio.ler(QUIZ_YAML).get("quizzes", []), existentes)
     ocupados = semanal.dias_de_feed(fila.todos()) | {q.date() for p, _, q in plano if p != "story_duelo"}
-    lider_id = coletar_lider(t, a.dias, a.dry_run, ocupados)
-    if lider_id:
-        plano.append(("lider_lista", lider_id, None))
+    achado = coletar_lider(t, a.dias, a.dry_run, ocupados, avisos)
+    if achado:
+        plano.append(("lider_lista", achado[0], None))
+        if not a.dry_run:
+            alterados.append(achado[1])
+    for av in avisos:
+        print(f"::warning::{av}")
     if not plano:
         print("nada novo para a janela")
         return
@@ -107,7 +114,7 @@ def main():
         print(f"falhou: {f}")
     print(f"{len(gerados)} posts gerados, {len(falhas)} falhas")
     if a.pr and gerados:
-        abrir_pr(gerados, t.year, None, "semanal")
+        abrir_pr(gerados, t.year, None, "semanal", [str(x.relative_to(config.RAIZ)) for x in alterados])
     if falhas:
         sys.exit(1)
 

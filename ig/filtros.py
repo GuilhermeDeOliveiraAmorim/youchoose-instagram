@@ -4,14 +4,13 @@ conferir(post, outros) devolve a lista de problemas (vazia = passa). Não altera
 Cobre: símbolos proibidos, "A VERIFICAR", limites da legenda, fonte da TMDB, imagens no tamanho certo,
 texto alternativo, horário no futuro, sem outro post no mesmo minuto e no máximo um post de feed por dia.
 """
-import re
 from datetime import datetime
 
 from PIL import Image
 
 from . import config
 from .duelos import FONTE
-from .pautas.conteudo import HASHTAGS, LEGENDA, PENDENTE, PROIBIDOS
+from .texto import PENDENTE, PROIBIDOS, limites_da_legenda
 
 FEED = ("carrossel", "imagem")
 
@@ -35,11 +34,7 @@ def conferir(post, pasta, outros=(), agora=None):
             p.append(f"texto com {nome}")
     if any(PENDENTE in t for t in textos):
         p.append(f'texto com "{PENDENTE}"')
-    if len(legenda) > LEGENDA:
-        p.append(f"legenda com {len(legenda)} caracteres, limite {LEGENDA}")
-    n_hash = len(re.findall(r"(?<!\w)#\w", legenda))
-    if n_hash > HASHTAGS:
-        p.append(f"legenda com {n_hash} hashtags, limite {HASHTAGS}")
+    p += limites_da_legenda(legenda)
     tmdb = (post.get("origem") or {}).get("fonte_imagens") == "TMDB"
     if tmdb and post.get("formato") != "story" and FONTE not in legenda:
         p.append(f'imagem da TMDB sem "{FONTE}" na legenda')

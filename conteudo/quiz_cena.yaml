@@ -26,7 +26,7 @@ quizzes:
     #YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe
 - id: denis-villeneuve-dune
   lista: denis-villeneuve
-  grade: qua 13/01/2027, 19:00
+  grade: ter 12/01/2027, 19:00
   chapeu: Denis Villeneuve
   filme:
     id: dune
@@ -48,7 +48,7 @@ quizzes:
     #YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe
 - id: denis-villeneuve-blade-runner-2049
   lista: denis-villeneuve
-  grade: qua 20/01/2027, 19:00
+  grade: seg 18/01/2027, 19:00
   chapeu: Denis Villeneuve
   filme:
     id: blade-runner-2049
@@ -70,7 +70,7 @@ quizzes:
     #YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe
 - id: denis-villeneuve-prisoners
   lista: denis-villeneuve
-  grade: qua 27/01/2027, 19:00
+  grade: dom 24/01/2027, 19:00
   chapeu: Denis Villeneuve
   filme:
     id: prisoners
@@ -92,7 +92,7 @@ quizzes:
     #YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe
 - id: denis-villeneuve-sicario
   lista: denis-villeneuve
-  grade: qua 03/02/2027, 19:00
+  grade: sáb 30/01/2027, 19:00
   chapeu: Denis Villeneuve
   filme:
     id: sicario
@@ -114,7 +114,7 @@ quizzes:
     #YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe
 - id: denis-villeneuve-dune-part-two
   lista: denis-villeneuve
-  grade: qua 10/02/2027, 19:00
+  grade: sex 05/02/2027, 19:00
   chapeu: Denis Villeneuve
   filme:
     id: dune-part-two
@@ -136,7 +136,7 @@ quizzes:
     #YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe
 - id: denis-villeneuve-enemy
   lista: denis-villeneuve
-  grade: qua 17/02/2027, 19:00
+  grade: qui 11/02/2027, 19:00
   chapeu: Denis Villeneuve
   filme:
     id: enemy
@@ -158,7 +158,7 @@ quizzes:
     #YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe
 - id: denis-villeneuve-incendies
   lista: denis-villeneuve
-  grade: qua 24/02/2027, 19:00
+  grade: qua 17/02/2027, 19:00
   chapeu: Denis Villeneuve
   filme:
     id: incendies

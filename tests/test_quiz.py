@@ -32,11 +32,16 @@ def test_legenda_nao_entrega_o_titulo_e_tem_fonte():
     assert len(texto) < 2200
 
 
-def test_montar_agenda_um_por_semana_e_pula_filme_sem_cena():
+def test_montar_agenda_um_a_cada_6_dias_e_pula_filme_sem_cena():
     q = quiz.montar(candidata(4, sem_cena=(1,)), INICIO)
     assert [x["id"] for x in q] == ["fulana-f0", "fulana-f2", "fulana-f3"]
-    assert [x["grade"] for x in q][:2] == ["qua 06/01/2027, 19:00", "qua 13/01/2027, 19:00"]
+    assert [x["grade"] for x in q][:2] == ["qua 06/01/2027, 19:00", "ter 12/01/2027, 19:00"]
     assert q[0]["filme"]["cena"].startswith("https://image.tmdb.org/")
+
+
+def test_intervalo_do_quiz_e_o_mesmo_no_modulo_e_no_cli():
+    import gerar_quiz  # noqa: F401  (o CLI usa quiz.CADA_DIAS como padrão, sem número próprio)
+    assert quiz.CADA_DIAS == 6
 
 
 def test_mesclar_troca_so_os_quizzes_da_mesma_lista():

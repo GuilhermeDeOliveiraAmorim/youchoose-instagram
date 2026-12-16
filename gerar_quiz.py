@@ -21,7 +21,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("candidata", type=Path)
     ap.add_argument("--inicio", required=True, help="primeiro quiz, horário de Brasília, AAAA-MM-DD HH:MM")
-    ap.add_argument("--cada-dias", type=int, default=7)
+    ap.add_argument("--cada-dias", type=int, default=quiz.CADA_DIAS)
     ap.add_argument("--saida", type=Path, default=config.RAIZ / "conteudo" / "quiz_cena.yaml")
     a = ap.parse_args()
     if a.cada_dias < 1:

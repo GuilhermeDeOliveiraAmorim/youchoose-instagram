@@ -52,13 +52,13 @@ def _renderizar(spec, p, estrito=True):
 
 def gerar_post(nome, t, n, opcoes):
     spec = PAUTAS[nome].montar(t, n, opcoes)
-    if opcoes.get("redator") and spec["legenda"]:
-        spec["legenda"] = redator.melhorar(spec["legenda"])  # só a abertura; falha mantém o texto original
     post_id = spec["id"]
     p = fila.pasta(post_id)
     if (p / "publicado.json").exists():
         print(f"  {post_id}: já publicado, não regero")
         return None
+    if opcoes.get("redator") and spec["legenda"]:
+        spec["legenda"] = redator.melhorar(spec["legenda"])  # só a abertura; falha mantém o texto original
     # Tudo é feito numa pasta temporária: estouro, falha ou reprovação nos filtros não tocam no que já está na fila.
     with tempfile.TemporaryDirectory(prefix="post-") as tmp:
         t_dir = Path(tmp) / post_id
@@ -95,7 +95,8 @@ def git(*args, **kw):
     return subprocess.run(["git", *args], cwd=config.RAIZ, check=True, text=True, capture_output=True, **kw).stdout.strip()
 
 
-def abrir_pr(ids, t, n, momento):
+def abrir_pr(ids, t, n, momento, extras=()):
+    """PR de aprovação com os posts de `ids` e os arquivos `extras` (ex.: YAMLs do calendário)."""
     repo = subprocess.run(["gh", "repo", "view", "--json", "nameWithOwner", "-q", ".nameWithOwner"],
                           cwd=config.RAIZ, check=True, text=True, capture_output=True).stdout.strip()
     branch = f"post/{ids[0]}-{datetime.now():%H%M}"
@@ -103,7 +104,7 @@ def abrir_pr(ids, t, n, momento):
     base = git("rev-parse", "--abbrev-ref", "HEAD")
     git("switch", "-c", branch)
     try:
-        git("add", *[f"fila/{i}" for i in ids])
+        git("add", *[f"fila/{i}" for i in ids], *extras)
         git("commit", "-m", f"chore(fila): {assunto}")
         git("push", "-u", "origin", branch)
         corpo = []

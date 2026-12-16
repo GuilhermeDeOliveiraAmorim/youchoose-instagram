@@ -6,14 +6,11 @@ from datetime import date, datetime, time, timedelta
 
 from . import config, duelos, quiz
 from .pautas import conteudo
+from .pautas.conteudo import post_id
+from .pautas.story_duelo import DEPOIS_DO_POST
 
-DEPOIS_DO_POST = timedelta(minutes=30)
 HORA_DUELO, HORA_QUIZ, HORA_LIDER = time(18, 0), time(19, 0), time(12, 0)
-CADA_DIAS_DUELO, CADA_DIAS_QUIZ = 2, 6  # 2 e 6 dias: quiz no dia seguinte ao primeiro duelo cai sempre em dia ímpar
-
-
-def post_id(pauta, item_id):
-    return f"{conteudo.ENTRESSAFRA}-{pauta}-{item_id}"
+CADA_DIAS_DUELO, CADA_DIAS_QUIZ = duelos.CADA_DIAS, quiz.CADA_DIAS
 
 
 def na_janela(agora, dias, grade):
@@ -49,14 +46,17 @@ def _hora(dia, hora):
     return datetime.combine(dia, hora, tzinfo=config.FUSO)
 
 
-def calendario_da_lista(candidata, agora, duelos_yaml):
-    """Duelos e quizzes de uma lista nova, começando depois do último duelo agendado (ou 2 dias após agora)."""
-    ultimo = max((q for q in (conteudo.parse_grade(d.get("grade")) for d in duelos_yaml) if q), default=None)
-    primeiro_dia = (max(ultimo, agora) if ultimo else agora).date() + timedelta(days=CADA_DIAS_DUELO)
-    inicio_duelos = _hora(primeiro_dia, HORA_DUELO)
-    inicio_quizzes = _hora(primeiro_dia + timedelta(days=1), HORA_QUIZ)
-    return (duelos.montar(candidata, inicio_duelos, CADA_DIAS_DUELO),
-            quiz.montar(candidata, inicio_quizzes, CADA_DIAS_QUIZ))
+def _fim(itens):
+    return max((q for q in (conteudo.parse_grade(i.get("grade")) for i in itens) if q), default=None)
+
+
+def calendario_da_lista(candidata, agora, duelos_yaml, quizzes_yaml=()):
+    """Duelos e quizzes de uma lista nova, começando depois do fim de TODO o calendário (duelos e quizzes)
+    ou 2 dias após agora. Assim listas diferentes nunca dividem dia de feed."""
+    fins = [x for x in (_fim(duelos_yaml), _fim(quizzes_yaml), agora) if x]
+    primeiro_dia = max(fins).date() + timedelta(days=CADA_DIAS_DUELO)
+    return (duelos.montar(candidata, _hora(primeiro_dia, HORA_DUELO), CADA_DIAS_DUELO),
+            quiz.montar(candidata, _hora(primeiro_dia + timedelta(days=1), HORA_QUIZ), CADA_DIAS_QUIZ))
 
 
 def dias_de_feed(posts_pendentes):

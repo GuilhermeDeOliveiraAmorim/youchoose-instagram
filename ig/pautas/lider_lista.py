@@ -42,7 +42,7 @@ def montar(t, n, opcoes):
     for item, x in zip(c1["itens"], r["top"]):
         item["poster"] = imagens.baixar(x["poster"])
     return {
-        "pauta": NOME, "id": f"{conteudo.ENTRESSAFRA}-{NOME}-{r['id']}", "temporada": conteudo.ENTRESSAFRA,
+        "pauta": NOME, "id": conteudo.post_id(NOME, r['id']), "temporada": conteudo.ENTRESSAFRA,
         "slides": numerar([("lider.html", c1, alt_p), ("cta.html", c2, alt_c)]),
         "legenda": conteudo.conferir_legenda(NOME, texto),
         "agendado_para": conteudo.horario(r["grade"], opcoes, NOME), "expira_em": None,

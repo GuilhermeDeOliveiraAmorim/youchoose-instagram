@@ -67,6 +67,8 @@ def test_parse_grade():
     assert conteudo.parse_grade("ter 05/01/2027, 18:00") == datetime(2027, 1, 5, 18, 0, tzinfo=config.FUSO)
     assert conteudo.parse_grade("05/01/2027 18:00") == datetime(2027, 1, 5, 18, 0, tzinfo=config.FUSO)
     assert conteudo.parse_grade(None) is None
+    assert conteudo.parse_grade("ter 31/02/2027, 18:00") is None  # data que não existe
+    assert conteudo.parse_grade("ter 05/01/2027, 25:00") is None
     assert conteudo.parse_grade("em breve") is None
 
 

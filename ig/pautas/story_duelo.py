@@ -8,7 +8,7 @@ from datetime import timedelta
 from .. import config, imagens
 from . import conteudo
 from .comum import numerar
-from .duelo_filmes import _escolher
+from .duelo_filmes import escolher
 
 SEM_RODADA = True
 NOME = "story_duelo"
@@ -18,7 +18,7 @@ DEPOIS_DO_POST = timedelta(minutes=30)
 
 def montar(t, n, opcoes):
     y = conteudo.ler(FONTE_YAML)
-    d = _escolher(y.get("duelos") or [], opcoes.get("episodio"))
+    d = escolher(y.get("duelos") or [], opcoes.get("episodio"))
     a, b = d["filmes"]
     capa = {"chapeu": d["chapeu"], "titulo_a": a["titulo"], "ano_a": a["ano"],
             "titulo_b": b["titulo"], "ano_b": b["ano"]}
@@ -32,7 +32,7 @@ def montar(t, n, opcoes):
     if not opcoes.get("quando"):
         quando += DEPOIS_DO_POST
     return {
-        "pauta": NOME, "formato": "story", "id": f"{conteudo.ENTRESSAFRA}-{NOME}-{d['id']}",
+        "pauta": NOME, "formato": "story", "id": conteudo.post_id(NOME, d['id']),
         "temporada": conteudo.ENTRESSAFRA, "slides": numerar([("duelo_story.html", ctx, alt)]),
         "legenda": "", "agendado_para": quando, "expira_em": quando + timedelta(hours=24),
         "origem": {"conteudo": f"conteudo/{FONTE_YAML}.yaml", "duelo": d["id"], "fonte_imagens": "TMDB"},

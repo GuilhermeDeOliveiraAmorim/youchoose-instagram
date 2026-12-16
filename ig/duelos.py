@@ -49,7 +49,10 @@ def legenda(a, b, diretor):
             f"{config.HASHTAGS}")
 
 
-def montar(candidata, inicio, cada_dias=2):
+CADA_DIAS = 2
+
+
+def montar(candidata, inicio, cada_dias=CADA_DIAS):
     """Lista de duelos (dicts do conteudo/duelo_filmes.yaml) de uma candidata, um a cada `cada_dias` dias."""
     filmes = {f["id"]: f for f in candidata["filmes"]}
     diretor = candidata["diretor"]["name"]

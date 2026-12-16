@@ -49,7 +49,7 @@ def montar(t, n, opcoes):
     c1["cena"] = imagens.baixar(f["cena"])
     c2["poster"] = imagens.baixar(f["poster"])
     return {
-        "pauta": NOME, "id": f"{conteudo.ENTRESSAFRA}-{NOME}-{q['id']}", "temporada": conteudo.ENTRESSAFRA,
+        "pauta": NOME, "id": conteudo.post_id(NOME, q['id']), "temporada": conteudo.ENTRESSAFRA,
         "slides": numerar([("quiz.html", c1, alt_p), ("quiz_resposta.html", c2, alt_r), ("cta.html", c3, alt_c)]),
         "legenda": conteudo.conferir_legenda(NOME, texto),
         "agendado_para": conteudo.horario(q["grade"], opcoes, NOME), "expira_em": None,

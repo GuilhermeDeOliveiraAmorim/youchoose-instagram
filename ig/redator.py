@@ -7,7 +7,7 @@ só do ambiente (ANTHROPIC_API_KEY) e nunca é registrada.
 import os
 import re
 
-from .pautas.conteudo import PROIBIDOS
+from .texto import PROIBIDOS
 
 MODELO = "claude-sonnet-5-5"
 LIMITE_ABERTURA = 90

@@ -20,7 +20,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("candidata", type=Path, help="data/candidatas/<lista>.json do youchoose")
     ap.add_argument("--inicio", required=True, help="primeiro duelo, horário de Brasília, AAAA-MM-DD HH:MM")
-    ap.add_argument("--cada-dias", type=int, default=2, help="intervalo entre duelos (padrão 2)")
+    ap.add_argument("--cada-dias", type=int, default=duelos.CADA_DIAS, help="intervalo entre duelos (padrão 2)")
     ap.add_argument("--saida", type=Path, default=config.RAIZ / "conteudo" / "duelo_filmes.yaml")
     a = ap.parse_args()
     inicio = datetime.strptime(a.inicio, "%Y-%m-%d %H:%M").replace(tzinfo=config.FUSO)

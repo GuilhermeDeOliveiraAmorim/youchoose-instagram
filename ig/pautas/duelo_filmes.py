@@ -13,7 +13,7 @@ SEM_RODADA = True
 NOME = "duelo_filmes"
 
 
-def _escolher(duelos, ep):
+def escolher(duelos, ep):
     if not duelos:
         raise fonte.ErroFonte(f"conteudo/{NOME}.yaml sem a lista 'duelos'")
     if not ep:
@@ -26,7 +26,7 @@ def _escolher(duelos, ep):
 
 def montar(t, n, opcoes):
     y = conteudo.ler(NOME)
-    d = _escolher(y.get("duelos") or [], opcoes.get("episodio"))
+    d = escolher(y.get("duelos") or [], opcoes.get("episodio"))
     a, b = d["filmes"]
     texto = legenda(d["legenda"])
     if FONTE not in texto:
@@ -45,7 +45,7 @@ def montar(t, n, opcoes):
     ctx_capa["poster_a"] = imagens.baixar(a["poster"])
     ctx_capa["poster_b"] = imagens.baixar(b["poster"])
     return {
-        "pauta": NOME, "id": f"{conteudo.ENTRESSAFRA}-{NOME}-{d['id']}", "temporada": conteudo.ENTRESSAFRA,
+        "pauta": NOME, "id": conteudo.post_id(NOME, d['id']), "temporada": conteudo.ENTRESSAFRA,
         "slides": numerar([("duelo.html", ctx_capa, alt_capa), ("cta.html", ctx_cta, alt_cta)]),
         "legenda": conteudo.conferir_legenda(NOME, texto),
         "agendado_para": conteudo.horario(d["grade"], opcoes, NOME), "expira_em": None,

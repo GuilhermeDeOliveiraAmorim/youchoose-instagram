@@ -16,22 +16,30 @@ MIN_DUELOS_TOP = 5      # cada filme do pódio precisa ter jogado ao menos isso
 TOP = 3
 
 
-def buscar(lista_id, get=requests.get):
-    """(nome da lista, ranking) do site. Só lê; a URL é fixa e o id é validado."""
+def _json(url, get):
+    try:
+        r = get(url, timeout=20)
+        r.raise_for_status()
+        return r.json()
+    except (requests.RequestException, ValueError) as e:
+        raise fonte.ErroFonte(f"não consegui ler {url.removeprefix(SITE)} em {config.DOMINIO}: {type(e).__name__}") from None
+
+
+def listas(get=requests.get):
+    """[{id, name, ...}] das listas do site."""
+    return _json(f"{SITE}/api/lists", get)
+
+
+def buscar(lista_id, get=requests.get, todas=None):
+    """(nome da lista, ranking) do site. Só lê; a URL é fixa e o id é validado.
+    `todas` (de listas()) evita baixar a relação de listas de novo a cada chamada."""
     if not lista_id or not all(c.isalnum() or c == "-" for c in lista_id):
         raise fonte.ErroFonte(f"id de lista inválido: {lista_id!r}")
-    try:
-        listas = get(f"{SITE}/api/lists", timeout=20)
-        listas.raise_for_status()
-        ranking = get(f"{SITE}/api/lists/{lista_id}/ranking", timeout=20)
-        ranking.raise_for_status()
-        listas, ranking = listas.json(), ranking.json()
-    except (requests.RequestException, ValueError) as e:
-        raise fonte.ErroFonte(f"não consegui ler o ranking de '{lista_id}' em {config.DOMINIO}: {type(e).__name__}") from None
-    nome = next((x["name"] for x in listas if x.get("id") == lista_id), None)
+    todas = listas(get) if todas is None else todas
+    nome = next((x["name"] for x in todas if x.get("id") == lista_id), None)
     if not nome:
         raise fonte.ErroFonte(f"lista '{lista_id}' não existe em {config.DOMINIO}")
-    return nome, ranking
+    return nome, _json(f"{SITE}/api/lists/{lista_id}/ranking", get)
 
 
 def total_duelos(ranking):
