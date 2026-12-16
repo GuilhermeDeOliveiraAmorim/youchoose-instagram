@@ -7,7 +7,6 @@ Só escreve o YAML (revisável no git). Para gerar os posts: python gerar.py due
 import argparse
 import json
 import sys
-from datetime import datetime
 from pathlib import Path
 
 from ig import config, duelos, yamlio
@@ -23,7 +22,7 @@ def main():
     ap.add_argument("--cada-dias", type=int, default=duelos.CADA_DIAS, help="intervalo entre duelos (padrão 2)")
     ap.add_argument("--saida", type=Path, default=config.RAIZ / "conteudo" / "duelo_filmes.yaml")
     a = ap.parse_args()
-    inicio = datetime.strptime(a.inicio, "%Y-%m-%d %H:%M").replace(tzinfo=config.FUSO)
+    inicio = config.parse_quando(a.inicio)
     if a.cada_dias < 1:
         sys.exit("--cada-dias precisa ser 1 ou mais")
     candidata = json.loads(a.candidata.read_text(encoding="utf-8"))

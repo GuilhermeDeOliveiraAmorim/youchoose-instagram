@@ -19,10 +19,21 @@ from gerar import abrir_pr, gerar_post
 CANDIDATAS = config.RAIZ / "conteudo" / "candidatas"
 DUELOS_YAML = config.RAIZ / "conteudo" / "duelo_filmes.yaml"
 QUIZ_YAML = config.RAIZ / "conteudo" / "quiz_cena.yaml"
+LIDER_YAML = config.RAIZ / "conteudo" / "lider_lista.yaml"
+
+
+def _relativo(caminho):
+    """Caminho relativo à raiz do repo, para o git add do PR."""
+    try:
+        return str(caminho.relative_to(config.RAIZ))
+    except ValueError:
+        return str(caminho)
 
 
 def completar_calendario(t, dry):
-    """Lista nova em conteudo/candidatas/ ganha duelos e quizzes no calendário."""
+    """Lista nova em conteudo/candidatas/ ganha duelos e quizzes no calendário.
+
+    Devolve (arquivos alterados, duelos, quizzes) já com a lista nova, também no dry-run."""
     candidatas = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(CANDIDATAS.glob("*.json"))]
     d_yaml = yamlio.ler(DUELOS_YAML).get("duelos", [])
     q_yaml = yamlio.ler(QUIZ_YAML).get("quizzes", [])
@@ -40,7 +51,7 @@ def completar_calendario(t, dry):
                       {"pauta": "duelo_filmes", "duelos": d_yaml})
         yamlio.gravar(QUIZ_YAML, "# Pauta quiz_cena: gerado por semanal.py/gerar_quiz.py (fonte TMDB).\n",
                       {"pauta": "quiz_cena", "quizzes": q_yaml})
-    return alterados
+    return alterados, d_yaml, q_yaml
 
 
 def coletar_lider(t, dias, dry, ocupados, avisos):
@@ -62,13 +73,13 @@ def coletar_lider(t, dias, dry, ocupados, avisos):
             print(f"lider_lista: {lista_id} pulada ({e})")
             continue
         if not dry:
-            y = yamlio.ler(config.RAIZ / "conteudo" / "lider_lista.yaml")
+            y = yamlio.ler(LIDER_YAML)
             retratos = [r for r in y.get("retratos", []) if r["id"] != item["id"]] + [item]
-            yamlio.gravar(config.RAIZ / "conteudo" / "lider_lista.yaml",
+            yamlio.gravar(LIDER_YAML,
                           "# Pauta lider_lista: retratos coletados do site por semanal.py/gerar_lider.py.\n",
                           {"pauta": "lider_lista", "retratos": retratos})
         print(f"lider_lista: {item['id']} ({item['total_duelos']} duelos)")
-        return item["id"], config.RAIZ / "conteudo" / "lider_lista.yaml"
+        return item["id"], LIDER_YAML
     print("lider_lista: nenhuma lista com votos suficientes; pulado")
     return None
 
@@ -81,11 +92,10 @@ def main():
     ap.add_argument("--dry-run", action="store_true", help="só mostra o plano")
     a = ap.parse_args()
     t = agora()
-    alterados = completar_calendario(t, a.dry_run)
+    alterados, d_yaml, q_yaml = completar_calendario(t, a.dry_run)
     avisos = []
     existentes = {p.name for p in config.FILA.iterdir()} if config.FILA.exists() else set()
-    plano = semanal.planejar(t, a.dias, yamlio.ler(DUELOS_YAML).get("duelos", []),
-                             yamlio.ler(QUIZ_YAML).get("quizzes", []), existentes)
+    plano = semanal.planejar(t, a.dias, d_yaml, q_yaml, existentes)
     ocupados = semanal.dias_de_feed(fila.todos()) | {q.date() for p, _, q in plano if p != "story_duelo"}
     achado = coletar_lider(t, a.dias, a.dry_run, ocupados, avisos)
     if achado:
@@ -114,7 +124,7 @@ def main():
         print(f"falhou: {f}")
     print(f"{len(gerados)} posts gerados, {len(falhas)} falhas")
     if a.pr and gerados:
-        abrir_pr(gerados, t.year, None, "semanal", [str(x.relative_to(config.RAIZ)) for x in alterados])
+        abrir_pr(gerados, t.year, None, "semanal", [_relativo(x) for x in alterados])
     if falhas:
         sys.exit(1)
 

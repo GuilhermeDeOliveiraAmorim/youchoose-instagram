@@ -12,6 +12,12 @@ CHROME = os.environ.get("CHROME", "google-chrome")
 FFMPEG = os.environ.get("FFMPEG", "ffmpeg")
 
 FUSO = ZoneInfo("America/Sao_Paulo")
+
+
+def parse_quando(texto):
+    """"AAAA-MM-DD HH:MM" (horário de Brasília) como datetime com fuso; ValueError se o formato não bate."""
+    from datetime import datetime
+    return datetime.strptime(texto, "%Y-%m-%d %H:%M").replace(tzinfo=FUSO)
 DOMINIO = "uchoose.net"
 PERFIL = "@youchoose.app"
 

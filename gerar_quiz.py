@@ -8,7 +8,6 @@ A cena é a imagem de fundo do filme na TMDB: confira no PR que ela não traz o 
 import argparse
 import json
 import sys
-from datetime import datetime
 from pathlib import Path
 
 from ig import config, quiz, yamlio
@@ -26,7 +25,7 @@ def main():
     a = ap.parse_args()
     if a.cada_dias < 1:
         sys.exit("--cada-dias precisa ser 1 ou mais")
-    inicio = datetime.strptime(a.inicio, "%Y-%m-%d %H:%M").replace(tzinfo=config.FUSO)
+    inicio = config.parse_quando(a.inicio)
     candidata = json.loads(a.candidata.read_text(encoding="utf-8"))
     novos = quiz.montar(candidata, inicio, a.cada_dias)
     todos = quiz.mesclar(yamlio.ler(a.saida).get("quizzes", []), novos)

@@ -7,7 +7,7 @@ Para gerar o post: python gerar.py lider_lista --episodio <id>.
 """
 import argparse
 import sys
-from datetime import datetime
+from pathlib import Path
 
 from ig import config, fonte, lider, yamlio
 
@@ -19,16 +19,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("lista", help="id da lista no site, ex.: nolan")
     ap.add_argument("--quando", required=True, help="horário do post, Brasília, AAAA-MM-DD HH:MM")
-    ap.add_argument("--saida", default=config.RAIZ / "conteudo" / "lider_lista.yaml")
+    ap.add_argument("--saida", type=Path, default=config.RAIZ / "conteudo" / "lider_lista.yaml")
     a = ap.parse_args()
-    quando = datetime.strptime(a.quando, "%Y-%m-%d %H:%M").replace(tzinfo=config.FUSO)
+    quando = config.parse_quando(a.quando)
     try:
         nome, ranking = lider.buscar(a.lista)
         item = lider.montar(a.lista, nome, ranking, quando)
     except fonte.ErroFonte as e:
         sys.exit(f"lider_lista: {e}")
-    from pathlib import Path
-    saida = Path(a.saida)
+    saida = a.saida
     itens = [i for i in yamlio.ler(saida).get("retratos", []) if i["id"] != item["id"]] + [item]
     yamlio.gravar(saida, CABECALHO, {"pauta": "lider_lista", "retratos": itens})
     print(f"{item['id']}: {item['total_duelos']} duelos; pódio: " + ", ".join(x["titulo"] for x in item["top"]))

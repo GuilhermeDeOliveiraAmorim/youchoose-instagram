@@ -141,7 +141,7 @@ def main():
     if a.o_que not in PAUTAS:
         sys.exit(f"pauta desconhecida: {a.o_que}")
     opcoes = {"episodio": a.episodio,
-              "quando": datetime.strptime(a.quando, "%Y-%m-%d %H:%M").replace(tzinfo=config.FUSO) if a.quando else None}
+              "quando": config.parse_quando(a.quando) if a.quando else None}
     try:
         pid = gerar_post(a.o_que, a.ano, None, opcoes)
     except fonte.ErroFonte as e:
