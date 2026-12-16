@@ -17,7 +17,8 @@ A do app (`../youchoose/src/app/theme.ts`), aplicada nos slides de `templates/`.
 - Fundo escuro quadriculado de 24px
 - Marca verde neon sobre a palavra principal da capa
 - Topo "YouChoose" e @youchoose.app; rodapé com uchoose.net e a paginação "arraste →"
-- Sem cartaz, foto ou logo de terceiro
+- Cartaz e cena só da TMDB, com "Fonte: TMDB" (regra revisada em 16/12/2026, ver `docs/regras-publicacao.md`). Sem logo de streaming ou distribuidora
+- Duelo: ciano e rosa-choque (~`#FF1AAA`) como lados A e B sobre a base escura; ver `docs/conceito.md`
 
 ## Grade padrão
 - Feed 4:5, 1080 x 1350 px; story e reel 9:16, 1080 x 1920 px com área segura de 240 px (topo) a 400 px (base)

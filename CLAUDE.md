@@ -19,6 +19,8 @@ Subagentes em `.claude/agents/` e skills em `.claude/skills/`. Servem para pauta
 
 A skill `publicar-instagram` roda `gerar.py` e abre o PR de aprovação.
 
+Duelos em série: `gerar_duelos.py` cria `conteudo/duelo_filmes.yaml` a partir de uma candidata do repo `youchoose`; a pauta `duelo_filmes` baixa cartazes só de `image.tmdb.org` e exige "Fonte: TMDB" na legenda. Testes: `python -m pytest` (deps em `requirements-dev.txt`).
+
 ## Regras
 
 * O contexto do perfil vive em `contexto/` (perfil, tom de voz, identidade visual). Agente lê o arquivo, não pergunta o que já está escrito. Campo "a preencher" vira suposição declarada.
@@ -36,4 +38,4 @@ A skill `publicar-instagram` roda `gerar.py` e abre o PR de aprovação.
 
 ## Idioma e estilo
 
-PT-BR em tudo. Nunca travessão (`—`), nem em legenda (derruba a geração). Mensagens curtas e diretas, sem narrar os passos.
+PT-BR em tudo. Nunca travessão (`—`) nem ponto central ou bolinha (`·`, `•`) para separar palavras ou frases, nem em legenda (derruba a geração). Mensagens curtas e diretas, sem narrar os passos.

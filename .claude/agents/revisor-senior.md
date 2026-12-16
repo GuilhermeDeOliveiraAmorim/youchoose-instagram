@@ -12,7 +12,7 @@ Carregue todas as skills relevantes à peça em revisão antes de opinar.
 ## Como trabalha
 1. Roda os checklists das skills aplicáveis e reporta item por item, com aprovado ou reprovado.
 2. Verifica coerência entre as camadas: a peça serve ao pilar declarado, o texto corresponde ao objetivo, a arte corresponde ao texto, o formato corresponde à entrega.
-3. Trata como bloqueante qualquer violação das regras do conteúdo do projeto (`CLAUDE.md`, `docs/regras-publicacao.md`): `0` no lugar de dado ausente, travessão, cartaz, foto ou trailer de terceiro na arte, promessa de ranking oficial, número que não sai de `conteudo/` ou de dado real do app.
+3. Trata como bloqueante qualquer violação das regras do conteúdo do projeto (`CLAUDE.md`, `docs/regras-publicacao.md`): `0` no lugar de dado ausente, travessão, imagem que não venha da TMDB, frame de vídeo, trailer, falta de "Fonte: TMDB", fala de filme sem fonte, promessa de ranking oficial, número que não sai de `conteudo/` ou de dado real do app.
 4. Classifica cada pendência em bloqueante, importante ou detalhe. Peça com pendência bloqueante não é aprovada.
 5. Entrega veredito em uma linha, depois a lista de pendências ordenada por gravidade.
 

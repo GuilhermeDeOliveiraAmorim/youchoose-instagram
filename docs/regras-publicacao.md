@@ -10,8 +10,14 @@ Valem para tudo que o `youchoose-instagram` gera. Em conflito com uma regra de s
 
 ## Filmes, imagens e direitos
 
-* **Sem cartaz, foto de ator, frame ou trailer** na arte. Filme aparece pelo título em texto (e ano, se ajudar). O app usa dados e imagens do TMDB, mas a licença do TMDB não cobre republicar imagem em post: conferir antes de mudar esta regra.
-* Atribuição: se um post usar dado do TMDB (nota, ano, sinopse), levar "Fonte: TMDB" no rodapé da arte ou na legenda. Isto é suposição a confirmar nos termos do TMDB.
+Revisada em 16/12/2026 por decisão do Guilherme: o perfil volta ao formato de 2021 (duelo com cartaz e quiz de cena). A regra anterior proibia cartaz e frame.
+
+* **Permitido:** cartaz (`poster_path`) e cena (`backdrop_path`) obtidos pela API da TMDB, no duelo e no quiz de cena. Só imagem baixada da TMDB; nunca imagem de outra origem.
+* **Proibido na geração automática:** frame tirado de arquivo de vídeo, legenda queimada, foto de ator fora da TMDB, trailer. Frame com legenda só entra como exceção manual, fornecido pelo Guilherme, com a origem anotada no YAML.
+* **Uso não comercial.** A licença gratuita da TMDB não cobre uso comercial. Voltou monetização (anúncio, parceria paga, venda)? Esta seção deixa de valer até conferir de novo com a TMDB.
+* **Atribuição obrigatória** em todo post com imagem ou dado da TMDB: "Fonte: TMDB" na legenda. O aviso completo ("This product uses the TMDB API but is not endorsed or certified by TMDB") e o logo ficam no site (política de privacidade ou página "sobre"). **A verificar:** os termos consultados não dizem se republicar imagem em rede social é permitido. Conferir em https://www.themoviedb.org/api-terms-of-use antes do primeiro post automático.
+* **Direito autoral do cartaz e da cena continua do estúdio.** A TMDB não transfere direito. Risco assumido pelo Guilherme; se vier notificação, o post sai do ar no mesmo dia.
+* **Texto de filme (fala, frase, citação):** nunca gerado por IA. Só vale texto com fonte conferida (campo da TMDB como `tagline`, ou fala fornecida pelo Guilherme com a origem). Fala inventada derruba a geração.
 * Sem marca de streaming ou de distribuidora como destaque.
 
 ## Promessas e tom

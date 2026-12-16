@@ -21,7 +21,7 @@ Roda neste repo (`youchoose-instagram`). PT-BR, sem travessão, sem narrar os pa
 ```
 
 - `ErroFonte` ou `Estouro` é bloqueio: mostre a mensagem e devolva ao `copywriter` ou `diretor-de-arte`.
-- Mostre cada `fila/<id>/NN.jpg`, a `legenda.txt` e o horário que o `gerar.py` imprimiu. Confira que o texto bate com o YAML e que não há cartaz, foto ou número sem fonte.
+- Mostre cada `fila/<id>/NN.jpg`, a `legenda.txt` e o horário que o `gerar.py` imprimiu. Confira que o texto bate com o YAML e que toda imagem vem da TMDB, que a legenda tem "Fonte: TMDB" e que não há número ou fala sem fonte.
 
 ## 3. PR
 

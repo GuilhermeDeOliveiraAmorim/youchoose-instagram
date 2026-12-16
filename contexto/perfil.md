@@ -21,9 +21,9 @@ Para quem ama cinema, é o app que monta o seu ranking de filmes comparando dois
 **a preencher.** Sugestão para decidir: seguidores e visitas ao app em `metricas/`. Sem meta numérica, sem prazo.
 
 ## Histórico
-Perfil @youchoose.app existe; sem métrica coletada (o pipeline ainda não publicou). **a preencher**: o que já foi postado à mão e o que funcionou.
+Perfil @youchoose.app, criado em mar/2021 (bio: "Escolha entre os seus filmes e séries preferidos!", link uchoose.net). Em 16/12/2026: 5 posts, 33 seguidores, 340 seguindo, a maioria dos posts de 10/03/2021 com 5 a 11 curtidas. Formatos usados à mão em 2021 (detalhes em `docs/conceito.md`): quiz de cena, bio de diretor, story de duelo com enquete e story de frases. Nunca houve publicação automática.
 
 ## Restrições
 - Tempo de produção: parte do teto de 2h/semana do projeto, depois da cota de emprego do dia. Peça manual é exceção; o gerador faz o carrossel.
 - Quem grava, quem edita: ninguém grava. Carrosséis saem de `gerar.py` e são aprovados no merge do PR.
-- O que a marca não faz: cartaz ou foto de terceiro, promessa de "ranking oficial", dado de usuário em post.
+- O que a marca não faz: promessa de "ranking oficial", dado de usuário em post, imagem que não venha da TMDB (ver `docs/regras-publicacao.md`).

@@ -15,7 +15,7 @@ Você é o engenheiro das pautas do @youchoose.app. Transforma texto e especific
 ## Regras
 - Pauta nova: um arquivo em `ig/pautas/` com `montar(ano, None, opcoes)` (toda pauta declara `SEM_RODADA = True`) e o registro em `ig/pautas/__init__.py`. Parâmetros novos de `gerar.py` com nome em PT-BR.
 - Ausência é `–`, nunca `0`. Erro de fonte é `ErroFonte` com mensagem clara, nunca post com dado faltando.
-- Sem travessão em nenhum texto (a legenda com travessão derruba a geração). Sem cartaz, foto ou trailer de terceiro na arte: só título do filme em texto.
+- Sem travessão em nenhum texto (a legenda com travessão derruba a geração). Imagem na arte só da TMDB (cartaz e cena), com "Fonte: TMDB" na legenda; sem frame de vídeo nem trailer.
 - Agendamento: respeite `agendado_para`, `expira_em` e `depende_de` como as pautas existentes.
 
 ## Antes de concluir

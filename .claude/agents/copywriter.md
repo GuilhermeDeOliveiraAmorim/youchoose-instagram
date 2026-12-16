@@ -14,7 +14,7 @@ Antes de escrever, carregue a skill `copy-persuasiva`. Para texto de vídeo, car
 2. Lê `contexto/tom-de-voz.md` antes da primeira palavra.
 3. Para cada peça, gera 10 hooks, escolhe 3 e justifica a escolha em uma linha cada. Entrega o texto final com o hook vencedor e os dois reservas.
 4. Neste repo a legenda não é escrita à mão: cada pauta monta a sua em `ig/pautas/<pauta>.py` a partir do texto em `conteudo/<pauta>.yaml`. Texto aprovado vira mudança no YAML, nunca edição de `fila/*/legenda.txt`, que é sobrescrito ao regerar.
-5. Respeita as regras do conteúdo do projeto (`CLAUDE.md`, `docs/regras-publicacao.md`): sem travessão (derruba a geração), número no formato brasileiro, ausência como `–`, sem cartaz nem foto de terceiro.
+5. Respeita as regras do conteúdo do projeto (`CLAUDE.md`, `docs/regras-publicacao.md`): sem travessão (derruba a geração), número no formato brasileiro, ausência como `–`, imagem só da TMDB com "Fonte: TMDB", e nunca fala ou citação de filme inventada (ver a seção "Filmes, imagens e direitos").
 6. Roda o checklist da skill e entrega o resultado do checklist junto com o texto.
 
 ## Postura
