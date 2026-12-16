@@ -15,7 +15,7 @@ import tempfile
 from datetime import datetime
 from pathlib import Path
 
-from ig import config, fila, fonte, render, video
+from ig import config, fila, filtros, fonte, redator, render, revisao, video
 from ig.pautas import PAUTAS
 from ig.pautas.comum import agora
 
@@ -57,25 +57,33 @@ def gerar_post(nome, t, n, opcoes):
     if (p / "publicado.json").exists():
         print(f"  {post_id}: já publicado, não regero")
         return None
-    if p.exists():
-        shutil.rmtree(p)
-    p.mkdir(parents=True)
-    try:
-        midia = _renderizar(spec, p, estrito=getattr(PAUTAS[nome], "GUARDA_ESTRITA", True))
-    except Exception:
-        shutil.rmtree(p, ignore_errors=True)  # estouro ou falha no meio: não deixa post pela metade na fila
-        raise
-    ag, exp = spec["agendado_para"], spec.get("expira_em")
-    if exp and ag >= exp:
-        print(f"  aviso: {post_id} agendado para depois de expirar ({exp:%d/%m %H:%M}); não vai ser publicado")
-    fila.gravar_json(p, "post.json", {
-        "id": post_id, "pauta": spec["pauta"], "temporada": spec.get("temporada", t), "rodada": None, **midia,
-        "agendado_para": ag.isoformat(), "expira_em": exp.isoformat() if exp else None,
-        "legenda": spec["legenda"], "gerado_em": agora().isoformat(), "origem": spec.get("origem", {}),
-        "depende_de": spec.get("depende_de_id"),
-    })
-    if spec["legenda"]:
-        (p / "legenda.txt").write_text(spec["legenda"] + "\n", encoding="utf-8")
+    if opcoes.get("redator") and spec["legenda"]:
+        spec["legenda"] = redator.melhorar(spec["legenda"])  # só a abertura; falha mantém o texto original
+    # Tudo é feito numa pasta temporária: estouro, falha ou reprovação nos filtros não tocam no que já está na fila.
+    with tempfile.TemporaryDirectory(prefix="post-") as tmp:
+        t_dir = Path(tmp) / post_id
+        t_dir.mkdir()
+        midia = _renderizar(spec, t_dir, estrito=getattr(PAUTAS[nome], "GUARDA_ESTRITA", True))
+        ag, exp = spec["agendado_para"], spec.get("expira_em")
+        if exp and ag >= exp:
+            print(f"  aviso: {post_id} agendado para depois de expirar ({exp:%d/%m %H:%M}); não vai ser publicado")
+        fila.gravar_json(t_dir, "post.json", {
+            "id": post_id, "pauta": spec["pauta"], "temporada": spec.get("temporada", t), "rodada": None, **midia,
+            "agendado_para": ag.isoformat(), "expira_em": exp.isoformat() if exp else None,
+            "legenda": spec["legenda"], "gerado_em": agora().isoformat(), "origem": spec.get("origem", {}),
+            "depende_de": spec.get("depende_de_id"),
+        })
+        if spec["legenda"]:
+            (t_dir / "legenda.txt").write_text(spec["legenda"] + "\n", encoding="utf-8")
+        # Filtros automáticos: post com problema não entra na fila.
+        novo = fila.ler(t_dir)
+        problemas = filtros.conferir(novo, t_dir, [x for x in fila.todos() if x["id"] != post_id] + [novo])
+        if problemas:
+            raise fonte.ErroFonte(f"{post_id} reprovado nos filtros: " + "; ".join(problemas))
+        if p.exists():
+            shutil.rmtree(p)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(t_dir), str(p))
     resumo = (f"reel de {midia['duracao_s']} s" if midia["formato"] == "reel"
               else f"{midia['formato']}, {len(midia['imagens'])} imagem(ns)")
     print(f"  {post_id}: {resumo}, publica a partir de {ag:%d/%m %H:%M}"
@@ -87,7 +95,8 @@ def git(*args, **kw):
     return subprocess.run(["git", *args], cwd=config.RAIZ, check=True, text=True, capture_output=True, **kw).stdout.strip()
 
 
-def abrir_pr(ids, t, n, momento):
+def abrir_pr(ids, t, n, momento, extras=()):
+    """PR de aprovação com os posts de `ids` e os arquivos `extras` (ex.: YAMLs do calendário)."""
     repo = subprocess.run(["gh", "repo", "view", "--json", "nameWithOwner", "-q", ".nameWithOwner"],
                           cwd=config.RAIZ, check=True, text=True, capture_output=True).stdout.strip()
     branch = f"post/{ids[0]}-{datetime.now():%H%M}"
@@ -95,24 +104,15 @@ def abrir_pr(ids, t, n, momento):
     base = git("rev-parse", "--abbrev-ref", "HEAD")
     git("switch", "-c", branch)
     try:
-        git("add", *[f"fila/{i}" for i in ids])
+        git("add", *[f"fila/{i}" for i in ids], *extras)
         git("commit", "-m", f"chore(fila): {assunto}")
         git("push", "-u", "origin", branch)
-        corpo = []
+        posts = []
         for i in ids:
             post = fila.ler(fila.pasta(i))
-            raw = f"https://raw.githubusercontent.com/{repo}/{branch}/fila/{i}"
-            fmt = post.get("formato", "carrossel")
-            corpo.append(f"## {i} ({fmt})\n\nPublica a partir de **{post['agendado_para']}**"
-                         + (f", expira {post['expira_em']}" if post["expira_em"] else "") + "\n")
-            corpo.append(" ".join(f'<img src="{raw}/{img}" width="260">' for img in post["imagens"]))
-            if fmt == "reel":
-                corpo.append(f"\nCapa acima. [Assistir ao vídeo ({post['duracao_s']} s)]({raw}/{post['video']})\n")
-            if post["legenda"]:
-                corpo.append("\n<details><summary>Legenda</summary>\n\n```\n" + post["legenda"] + "\n```\n</details>\n")
-            elif fmt == "story":
-                corpo.append("\nStory não tem legenda.\n")
-        corpo.append("Merge = aprovação. O Actions publica no horário agendado.")
+            problemas = filtros.conferir(post, fila.pasta(i), [x for x in fila.todos() if x["id"] != i] + [post])
+            posts.append((post, f"https://raw.githubusercontent.com/{repo}/{branch}/fila/{i}", problemas))
+        corpo = [revisao.corpo_do_pr(posts)]
         url = subprocess.run(["gh", "pr", "create", "--base", "main", "--head", branch,
                               "--title", assunto[0].upper() + assunto[1:], "--body", "\n".join(corpo)],
                              cwd=config.RAIZ, check=True, text=True, capture_output=True).stdout.strip()
@@ -132,7 +132,7 @@ def main():
     if a.o_que not in PAUTAS:
         sys.exit(f"pauta desconhecida: {a.o_que}")
     opcoes = {"episodio": a.episodio,
-              "quando": datetime.strptime(a.quando, "%Y-%m-%d %H:%M").replace(tzinfo=config.FUSO) if a.quando else None}
+              "quando": config.parse_quando(a.quando) if a.quando else None}
     try:
         pid = gerar_post(a.o_que, a.ano, None, opcoes)
     except fonte.ErroFonte as e:

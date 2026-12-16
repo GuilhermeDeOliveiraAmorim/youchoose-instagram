@@ -1,0 +1,35 @@
+# Pauta lider_lista: retrato do ranking coletado por gerar_lider.py (dado real da API do site).
+# Os números são os do dia da coleta; coletar de novo gera outro item.
+pauta: lider_lista
+retratos:
+- id: nolan-2026-12-16
+  lista: nolan
+  nome: Nolan Movies
+  grade: sex 08/01/2027, 18:00
+  coletado_em: '2026-12-16T15:21:43.185594-03:00'
+  total_duelos: 302
+  top:
+  - posicao: 1
+    titulo: Interstellar
+    poster: https://image.tmdb.org/t/p/w500/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg
+    duelos: 61
+  - posicao: 2
+    titulo: The Dark Knight
+    poster: https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg
+    duelos: 65
+  - posicao: 3
+    titulo: Inception
+    poster: https://image.tmdb.org/t/p/w500/xlaY2zyzMfkhk0HSC5VUwzoZPU1.jpg
+    duelos: 59
+  legenda: |-
+    Quem lidera o ranking de Nolan Movies agora?
+
+    1º Interstellar
+    2º The Dark Knight
+    3º Inception
+
+    É o ranking de todo mundo, e ele muda a cada voto. Vote nos duelos do uchoose.net.
+
+    Fonte: TMDB (imagens e dados dos filmes)
+
+    #YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe

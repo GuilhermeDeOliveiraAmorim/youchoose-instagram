@@ -19,6 +19,8 @@ Subagentes em `.claude/agents/` e skills em `.claude/skills/`. Servem para pauta
 
 A skill `publicar-instagram` roda `gerar.py` e abre o PR de aprovação.
 
+Rotina automática: `semanal.py` (calendário, posts da semana, filtros e PR), com `gerar_duelos.py`, `gerar_quiz.py` e `gerar_lider.py` por baixo; `ig/filtros.py` reprova post com problema; `ig/redator.py` só reescreve a abertura da legenda. O ranking do site é geral, nunca "seu ranking".
+
 Duelos em série: `gerar_duelos.py` cria `conteudo/duelo_filmes.yaml` a partir de uma candidata do repo `youchoose`; a pauta `duelo_filmes` baixa cartazes só de `image.tmdb.org` e exige "Fonte: TMDB" na legenda. Testes: `python -m pytest` (deps em `requirements-dev.txt`).
 
 ## Regras

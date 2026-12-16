@@ -1,0 +1,98 @@
+{
+  "geradoEm": "2026-12-16T17:56:58.731Z",
+  "fonte": "TMDB",
+  "diretor": {
+    "tmdbId": 137427,
+    "name": "Denis Villeneuve"
+  },
+  "lista": {
+    "id": "denis-villeneuve",
+    "name": "Denis Villeneuve Movies",
+    "description": "Movies directed by Denis Villeneuve",
+    "coverImage": "https://image.tmdb.org/t/p/w1280/8MUZz7oPXQftFTslZpRP3CVMOoq.jpg",
+    "movieIds": [
+      "arrival",
+      "dune",
+      "blade-runner-2049",
+      "prisoners",
+      "sicario",
+      "dune-part-two",
+      "enemy",
+      "incendies"
+    ]
+  },
+  "filmes": [
+    {
+      "id": "arrival",
+      "title": "Arrival",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/pEzNVQfdzYDzVK0XqxERIw2x2se.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/8MUZz7oPXQftFTslZpRP3CVMOoq.jpg",
+      "tmdbId": 329865,
+      "year": 2016,
+      "voteCount": 20390
+    },
+    {
+      "id": "dune",
+      "title": "Dune",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/v1tRXZ4JtD2Iv6fjkPvT4GiwslV.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/zRKQW58MBEY078AxkHxEJzUskCl.jpg",
+      "tmdbId": 438631,
+      "year": 2021,
+      "voteCount": 16288
+    },
+    {
+      "id": "blade-runner-2049",
+      "title": "Blade Runner 2049",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/gajva2L0rPYkEWjzgFlBXCAVBE5.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/gNdLJU9TxrpGx4dkZidjys3fyy0.jpg",
+      "tmdbId": 335984,
+      "year": 2017,
+      "voteCount": 16243
+    },
+    {
+      "id": "prisoners",
+      "title": "Prisoners",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/uhviyknTT5cEQXbn6vWIqfM4vGm.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/3RFmTz5h2UuFWEV4oH00XICBR9y.jpg",
+      "tmdbId": 146233,
+      "year": 2013,
+      "voteCount": 13909
+    },
+    {
+      "id": "sicario",
+      "title": "Sicario",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/lz8vNyXeidqqOdJW9ZjnDAMb5Vr.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/fKPgObonYgPgCdu88yjV7Hpn7Dp.jpg",
+      "tmdbId": 273481,
+      "year": 2015,
+      "voteCount": 10227
+    },
+    {
+      "id": "dune-part-two",
+      "title": "Dune: Part Two",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/6izwz7rsy95ARzTR3poZ8H6c5pp.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/24Ov8wnusgnzXwjV1eDm0Lzo5da.jpg",
+      "tmdbId": 693134,
+      "year": 2024,
+      "voteCount": 9290
+    },
+    {
+      "id": "enemy",
+      "title": "Enemy",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/vf40tyDRKZsBmaLsYeopzfFLzLx.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/deYWtXTc56YdXyIuuMuA8dvBY16.jpg",
+      "tmdbId": 181886,
+      "year": 2014,
+      "voteCount": 6755
+    },
+    {
+      "id": "incendies",
+      "title": "Incendies",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/yH6DAQVgbyj72S66gN4WWVoTjuf.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/f3ATwil5vmUeTsogBaMEKbBYBth.jpg",
+      "tmdbId": 46738,
+      "year": 2010,
+      "voteCount": 3638
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+# Pauta quiz_cena: gerado por gerar_quiz.py a partir de uma candidata do app (fonte TMDB).
+# Dica só com dado verificável (ano, letras do título). Confira a cena no PR: sem título escrito.
+pauta: quiz_cena
+quizzes:
+- id: denis-villeneuve-arrival
+  lista: denis-villeneuve
+  grade: qua 06/01/2027, 19:00
+  chapeu: Denis Villeneuve
+  filme:
+    id: arrival
+    titulo: Arrival
+    ano: 2016
+    tmdb_id: 329865
+    cena: https://image.tmdb.org/t/p/w1280/8MUZz7oPXQftFTslZpRP3CVMOoq.jpg
+    poster: https://image.tmdb.org/t/p/w500/pEzNVQfdzYDzVK0XqxERIw2x2se.jpg
+  dica: Lançado em 2016. O título tem 7 letras.
+  legenda: |-
+    Qual é o filme?
+
+    Lançado em 2016. O título tem 7 letras. É um filme de Denis Villeneuve. A resposta está no próximo slide.
+
+    Vote nos duelos do uchoose.net e ajude a montar o ranking de todo mundo.
+
+    Fonte: TMDB (imagens e dados dos filmes)
+
+    #YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe
+- id: denis-villeneuve-dune
+  lista: denis-villeneuve
+  grade: ter 12/01/2027, 19:00
+  chapeu: Denis Villeneuve
+  filme:
+    id: dune
+    titulo: Dune
+    ano: 2021
+    tmdb_id: 438631
+    cena: https://image.tmdb.org/t/p/w1280/zRKQW58MBEY078AxkHxEJzUskCl.jpg
+    poster: https://image.tmdb.org/t/p/w500/v1tRXZ4JtD2Iv6fjkPvT4GiwslV.jpg
+  dica: Lançado em 2021. O título tem 4 letras.
+  legenda: |-
+    Qual é o filme?
+
+    Lançado em 2021. O título tem 4 letras. É um filme de Denis Villeneuve. A resposta está no próximo slide.
+
+    Vote nos duelos do uchoose.net e ajude a montar o ranking de todo mundo.
+
+    Fonte: TMDB (imagens e dados dos filmes)
+
+    #YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe
+- id: denis-villeneuve-blade-runner-2049
+  lista: denis-villeneuve
+  grade: seg 18/01/2027, 19:00
+  chapeu: Denis Villeneuve
+  filme:
+    id: blade-runner-2049
+    titulo: Blade Runner 2049
+    ano: 2017
+    tmdb_id: 335984
+    cena: https://image.tmdb.org/t/p/w1280/gNdLJU9TxrpGx4dkZidjys3fyy0.jpg
+    poster: https://image.tmdb.org/t/p/w500/gajva2L0rPYkEWjzgFlBXCAVBE5.jpg
+  dica: Lançado em 2017. O título tem 11 letras.
+  legenda: |-
+    Qual é o filme?
+
+    Lançado em 2017. O título tem 11 letras. É um filme de Denis Villeneuve. A resposta está no próximo slide.
+
+    Vote nos duelos do uchoose.net e ajude a montar o ranking de todo mundo.
+
+    Fonte: TMDB (imagens e dados dos filmes)
+
+    #YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe
+- id: denis-villeneuve-prisoners
+  lista: denis-villeneuve
+  grade: dom 24/01/2027, 19:00
+  chapeu: Denis Villeneuve
+  filme:
+    id: prisoners
+    titulo: Prisoners
+    ano: 2013
+    tmdb_id: 146233
+    cena: https://image.tmdb.org/t/p/w1280/3RFmTz5h2UuFWEV4oH00XICBR9y.jpg
+    poster: https://image.tmdb.org/t/p/w500/uhviyknTT5cEQXbn6vWIqfM4vGm.jpg
+  dica: Lançado em 2013. O título tem 9 letras.
+  legenda: |-
+    Qual é o filme?
+
+    Lançado em 2013. O título tem 9 letras. É um filme de Denis Villeneuve. A resposta está no próximo slide.
+
+    Vote nos duelos do uchoose.net e ajude a montar o ranking de todo mundo.
+
+    Fonte: TMDB (imagens e dados dos filmes)
+
+    #YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe
+- id: denis-villeneuve-sicario
+  lista: denis-villeneuve
+  grade: sáb 30/01/2027, 19:00
+  chapeu: Denis Villeneuve
+  filme:
+    id: sicario
+    titulo: Sicario
+    ano: 2015
+    tmdb_id: 273481
+    cena: https://image.tmdb.org/t/p/w1280/fKPgObonYgPgCdu88yjV7Hpn7Dp.jpg
+    poster: https://image.tmdb.org/t/p/w500/lz8vNyXeidqqOdJW9ZjnDAMb5Vr.jpg
+  dica: Lançado em 2015. O título tem 7 letras.
+  legenda: |-
+    Qual é o filme?
+
+    Lançado em 2015. O título tem 7 letras. É um filme de Denis Villeneuve. A resposta está no próximo slide.
+
+    Vote nos duelos do uchoose.net e ajude a montar o ranking de todo mundo.
+
+    Fonte: TMDB (imagens e dados dos filmes)
+
+    #YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe
+- id: denis-villeneuve-dune-part-two
+  lista: denis-villeneuve
+  grade: sex 05/02/2027, 19:00
+  chapeu: Denis Villeneuve
+  filme:
+    id: dune-part-two
+    titulo: 'Dune: Part Two'
+    ano: 2024
+    tmdb_id: 693134
+    cena: https://image.tmdb.org/t/p/w1280/24Ov8wnusgnzXwjV1eDm0Lzo5da.jpg
+    poster: https://image.tmdb.org/t/p/w500/6izwz7rsy95ARzTR3poZ8H6c5pp.jpg
+  dica: Lançado em 2024. O título tem 11 letras.
+  legenda: |-
+    Qual é o filme?
+
+    Lançado em 2024. O título tem 11 letras. É um filme de Denis Villeneuve. A resposta está no próximo slide.
+
+    Vote nos duelos do uchoose.net e ajude a montar o ranking de todo mundo.
+
+    Fonte: TMDB (imagens e dados dos filmes)
+
+    #YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe
+- id: denis-villeneuve-enemy
+  lista: denis-villeneuve
+  grade: qui 11/02/2027, 19:00
+  chapeu: Denis Villeneuve
+  filme:
+    id: enemy
+    titulo: Enemy
+    ano: 2014
+    tmdb_id: 181886
+    cena: https://image.tmdb.org/t/p/w1280/deYWtXTc56YdXyIuuMuA8dvBY16.jpg
+    poster: https://image.tmdb.org/t/p/w500/vf40tyDRKZsBmaLsYeopzfFLzLx.jpg
+  dica: Lançado em 2014. O título tem 5 letras.
+  legenda: |-
+    Qual é o filme?
+
+    Lançado em 2014. O título tem 5 letras. É um filme de Denis Villeneuve. A resposta está no próximo slide.
+
+    Vote nos duelos do uchoose.net e ajude a montar o ranking de todo mundo.
+
+    Fonte: TMDB (imagens e dados dos filmes)
+
+    #YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe
+- id: denis-villeneuve-incendies
+  lista: denis-villeneuve
+  grade: qua 17/02/2027, 19:00
+  chapeu: Denis Villeneuve
+  filme:
+    id: incendies
+    titulo: Incendies
+    ano: 2010
+    tmdb_id: 46738
+    cena: https://image.tmdb.org/t/p/w1280/f3ATwil5vmUeTsogBaMEKbBYBth.jpg
+    poster: https://image.tmdb.org/t/p/w500/yH6DAQVgbyj72S66gN4WWVoTjuf.jpg
+  dica: Lançado em 2010. O título tem 9 letras.
+  legenda: |-
+    Qual é o filme?
+
+    Lançado em 2010. O título tem 9 letras. É um filme de Denis Villeneuve. A resposta está no próximo slide.
+
+    Vote nos duelos do uchoose.net e ajude a montar o ranking de todo mundo.
+
+    Fonte: TMDB (imagens e dados dos filmes)
+
+    #YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe

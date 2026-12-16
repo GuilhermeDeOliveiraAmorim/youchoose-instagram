@@ -2,7 +2,7 @@
 
 Automação do [@youchoose.app](https://www.instagram.com/youchoose.app/): gera os posts a partir do texto aprovado em `conteudo/`, agenda, publica pela API oficial do Instagram e coleta as métricas. Vitrine do app https://uchoose.net/. Derivado do `agendamento` do Cartola em Dados, sem os dados do modelo.
 
-**Estado (16/12/2026):** montado só local. Sem remote, sem token, nenhum post na fila. A pauta `duelo` tem um duelo de exemplo para o gerador funcionar; troque por filmes reais antes de publicar.
+**Estado (16/12/2026):** montado só local. Sem remote, sem token, nada publicado. Pautas automáticas prontas (duelo, story de duelo, quiz de cena, quem lidera), filtros, rotina semanal e redator; faltam o remote público no GitHub e os segredos para ligar o Actions.
 
 ## Duelos em série (round-robin)
 
@@ -18,9 +18,23 @@ Gera todos os confrontos de uma lista (cada par uma vez, lados alternados) em `c
 | Pauta | Formato | Quando publica | O que mostra |
 | --- | --- | --- | --- |
 | `duelo_filmes` | carrossel, 2 slides (cartazes lado a lado com a pergunta, convite a votar) | data do campo `grade` | duelo de uma lista de filmes, gerado por `gerar_duelos.py` a partir de uma candidata do repo `youchoose`; cartazes baixados da TMDB (só `image.tmdb.org`) e legenda com "Fonte: TMDB" |
+| `story_duelo` | story 9:16, 1 imagem, sem legenda | 30 min depois do duelo | os mesmos duelos de `duelo_filmes.yaml`; "Fonte: TMDB" escrita na imagem; enquete é figurinha manual |
+| `quiz_cena` | carrossel, 3 slides (cena, resposta, convite) | `grade` do quiz | cena da TMDB sem o título, dica verificável (ano e letras do título); `gerar_quiz.py` |
+| `lider_lista` | carrossel, 2 slides (pódio, convite) | `grade` do retrato | os 3 primeiros do ranking real do site, só com votos suficientes; `gerar_lider.py` |
 | `duelo` | carrossel, 3 slides (capa com a pergunta, os dois lados, convite a votar) | data do campo `grade` do duelo, ou `--quando` | dois filmes frente a frente e a chamada para o uchoose.net |
 
 Pauta nova: um arquivo em `ig/pautas/` com `montar(ano, None, opcoes)`, `SEM_RODADA = True`, o registro em `ig/pautas/__init__.py` e o texto em `conteudo/<pauta>.yaml`. O formato sai do campo `formato` do dict (carrossel por padrão, `story` ou `reel`); o contrato está no docstring de `ig/pautas/__init__.py`. Regras em `docs/regras-publicacao.md`.
+
+## Rotina semanal (automática)
+
+```
+python semanal.py --dry-run          # mostra o plano
+python semanal.py --pr --redator     # gera, filtra e abre o PR de aprovação (no Actions, toda segunda)
+python filtrar.py                    # confere a fila com os filtros automáticos
+python revisar.py [<id>]             # pacote de revisão (imagens, legenda, origem, filtros, checklist), sem API
+```
+
+`semanal.py` completa o calendário com listas novas de `conteudo/candidatas/`, gera os posts da janela, coleta o "quem lidera" e abre um PR. Cada post passa por `ig/filtros.py` (símbolos proibidos, fonte da TMDB, tamanho das imagens, horário, um post de feed por dia); reprovado, não entra na fila. O `--redator` (desligado por padrão, também no Actions) pede à Claude API só a primeira linha da legenda e é pago por uso; sem a chave ou com resposta ruim, vale o texto do YAML. O corpo do PR é o pacote de revisão de `ig/revisao.py`: imagens, legenda, texto alternativo, origem dos dados, resultado dos filtros e a checklist do que só uma pessoa confere (por exemplo, a cena do quiz não pode mostrar o título). Quem revisa pode ser você ou o Claude Code na sua máquina (`python revisar.py`), sem custo de API. O merge do PR é a aprovação. Workflow: `.github/workflows/semanal.yml`.
 
 ## Fluxo
 

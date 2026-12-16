@@ -27,7 +27,7 @@ def montar(t, n, opcoes):
         ctx = conteudo.contexto(s["template"], s["campos"], reel=False, onde=f"{NOME} {escolhido['id']}, slide {i}")
         slides.append((s["template"], ctx, s["alt"]))
     return {
-        "pauta": NOME, "id": f"{conteudo.ENTRESSAFRA}-{NOME}-{escolhido['id']}", "temporada": conteudo.ENTRESSAFRA,
+        "pauta": NOME, "id": conteudo.post_id(NOME, escolhido['id']), "temporada": conteudo.ENTRESSAFRA,
         "slides": numerar(slides),
         "legenda": conteudo.conferir_legenda(NOME, legenda(escolhido["legenda"])),
         "agendado_para": conteudo.horario(escolhido["grade"], opcoes, NOME), "expira_em": None,
