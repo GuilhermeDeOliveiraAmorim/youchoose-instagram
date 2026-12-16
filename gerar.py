@@ -15,7 +15,7 @@ import tempfile
 from datetime import datetime
 from pathlib import Path
 
-from ig import config, fila, fonte, render, video
+from ig import config, fila, filtros, fonte, redator, render, video
 from ig.pautas import PAUTAS
 from ig.pautas.comum import agora
 
@@ -52,30 +52,38 @@ def _renderizar(spec, p, estrito=True):
 
 def gerar_post(nome, t, n, opcoes):
     spec = PAUTAS[nome].montar(t, n, opcoes)
+    if opcoes.get("redator") and spec["legenda"]:
+        spec["legenda"] = redator.melhorar(spec["legenda"])  # só a abertura; falha mantém o texto original
     post_id = spec["id"]
     p = fila.pasta(post_id)
     if (p / "publicado.json").exists():
         print(f"  {post_id}: já publicado, não regero")
         return None
-    if p.exists():
-        shutil.rmtree(p)
-    p.mkdir(parents=True)
-    try:
-        midia = _renderizar(spec, p, estrito=getattr(PAUTAS[nome], "GUARDA_ESTRITA", True))
-    except Exception:
-        shutil.rmtree(p, ignore_errors=True)  # estouro ou falha no meio: não deixa post pela metade na fila
-        raise
-    ag, exp = spec["agendado_para"], spec.get("expira_em")
-    if exp and ag >= exp:
-        print(f"  aviso: {post_id} agendado para depois de expirar ({exp:%d/%m %H:%M}); não vai ser publicado")
-    fila.gravar_json(p, "post.json", {
-        "id": post_id, "pauta": spec["pauta"], "temporada": spec.get("temporada", t), "rodada": None, **midia,
-        "agendado_para": ag.isoformat(), "expira_em": exp.isoformat() if exp else None,
-        "legenda": spec["legenda"], "gerado_em": agora().isoformat(), "origem": spec.get("origem", {}),
-        "depende_de": spec.get("depende_de_id"),
-    })
-    if spec["legenda"]:
-        (p / "legenda.txt").write_text(spec["legenda"] + "\n", encoding="utf-8")
+    # Tudo é feito numa pasta temporária: estouro, falha ou reprovação nos filtros não tocam no que já está na fila.
+    with tempfile.TemporaryDirectory(prefix="post-") as tmp:
+        t_dir = Path(tmp) / post_id
+        t_dir.mkdir()
+        midia = _renderizar(spec, t_dir, estrito=getattr(PAUTAS[nome], "GUARDA_ESTRITA", True))
+        ag, exp = spec["agendado_para"], spec.get("expira_em")
+        if exp and ag >= exp:
+            print(f"  aviso: {post_id} agendado para depois de expirar ({exp:%d/%m %H:%M}); não vai ser publicado")
+        fila.gravar_json(t_dir, "post.json", {
+            "id": post_id, "pauta": spec["pauta"], "temporada": spec.get("temporada", t), "rodada": None, **midia,
+            "agendado_para": ag.isoformat(), "expira_em": exp.isoformat() if exp else None,
+            "legenda": spec["legenda"], "gerado_em": agora().isoformat(), "origem": spec.get("origem", {}),
+            "depende_de": spec.get("depende_de_id"),
+        })
+        if spec["legenda"]:
+            (t_dir / "legenda.txt").write_text(spec["legenda"] + "\n", encoding="utf-8")
+        # Filtros automáticos: post com problema não entra na fila.
+        novo = fila.ler(t_dir)
+        problemas = filtros.conferir(novo, t_dir, [x for x in fila.todos() if x["id"] != post_id] + [novo])
+        if problemas:
+            raise fonte.ErroFonte(f"{post_id} reprovado nos filtros: " + "; ".join(problemas))
+        if p.exists():
+            shutil.rmtree(p)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(t_dir), str(p))
     resumo = (f"reel de {midia['duracao_s']} s" if midia["formato"] == "reel"
               else f"{midia['formato']}, {len(midia['imagens'])} imagem(ns)")
     print(f"  {post_id}: {resumo}, publica a partir de {ag:%d/%m %H:%M}"
