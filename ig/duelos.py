@@ -44,7 +44,7 @@ def grade(quando):
 
 def legenda(a, b, diretor):
     return (f"{a['title']} ou {b['title']}?\n\n"
-            f"Dois filmes de {diretor}, uma escolha. Vote no {config.DOMINIO} e monte o seu ranking.\n\n"
+            f"Dois filmes de {diretor}, uma escolha. Vote no {config.DOMINIO} e ajude a montar o ranking de todo mundo.\n\n"
             f"{FONTE} (imagens e dados dos filmes)\n\n"
             f"{config.HASHTAGS}")
 

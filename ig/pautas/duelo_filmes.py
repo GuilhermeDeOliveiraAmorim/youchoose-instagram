@@ -35,7 +35,7 @@ def montar(t, n, opcoes):
     capa = {"chapeu": d["chapeu"], "titulo_a": a["titulo"], "ano_a": a["ano"],
             "titulo_b": b["titulo"], "ano_b": b["ano"]}
     cta = {"chapeu": "Sua vez", "titulo": "Escolha e veja o ranking",
-           "texto": f"Compare dois filmes por vez no {config.DOMINIO} e monte o seu ranking."}
+           "texto": f"Compare dois filmes por vez no {config.DOMINIO} e veja o ranking geral."}
     alt_capa = f"Duelo de filmes: {a['titulo']} ({a['ano']}) contra {b['titulo']} ({b['ano']}), lado a lado."
     alt_cta = f"Chamada para votar no {config.DOMINIO}."
     conteudo.verificar(NOME, texto, conteudo.publicado([{"campos": capa, "alt": alt_capa}, {"campos": cta, "alt": alt_cta}]))

@@ -8,7 +8,7 @@ duelos:
     legenda: |
       Dois filmes, uma escolha. Qual fica?
 
-      Vote no uchoose.net e monte o seu ranking.
+      Vote no uchoose.net e ajude a montar o ranking de todo mundo.
 
       #YouChoose #Filmes #Cinema
     slides:
@@ -29,4 +29,4 @@ duelos:
         campos:
           chapeu: "Sua vez"
           titulo: "Escolha e veja o ranking"
-          texto: "Compare dois filmes por vez e monte o seu ranking."
+          texto: "Compare dois filmes por vez e veja o ranking geral."

@@ -13,7 +13,7 @@ O que está marcado com **a preencher** o agente não pode deduzir do repo. Enqu
 - O que ela quer mudar na vida dela: decidir o que ver e montar o ranking pessoal, sem depender de nota de crítico. **a preencher** se for outra coisa.
 
 ## Posicionamento em uma frase
-Para quem ama cinema, é o app que monta o seu ranking de filmes comparando dois por vez, porque escolher entre dois é mais fácil e mais honesto do que dar nota.
+Para quem ama cinema, é o app que monta o ranking de filmes com os votos de todo mundo, comparando dois por vez, porque escolher entre dois é mais fácil e mais honesto do que dar nota.
 
 (Rascunho deduzido do README do `youchoose`. Revise.)
 
