@@ -1,3 +1,4 @@
+import base64
 import io
 
 import pytest
@@ -41,7 +42,16 @@ def test_recusa_url_fora_da_tmdb(url):
 
 def test_baixa_e_devolve_data_uri(monkeypatch):
     monkeypatch.setattr(requests, "get", lambda *a, **k: Resposta(jpeg()))
-    assert imagens.baixar("https://image.tmdb.org/t/p/w500/a.jpg").startswith("data:image/jpeg;base64,")
+    uri = imagens.baixar("https://image.tmdb.org/t/p/w500/a.jpg")
+    assert uri.startswith("data:image/jpeg;base64,")
+    assert base64.b64decode(uri.split(",", 1)[1]) == jpeg()
+
+
+def test_aceita_png(monkeypatch):
+    buf = io.BytesIO()
+    Image.new("RGB", (2, 2)).save(buf, "PNG")
+    monkeypatch.setattr(requests, "get", lambda *a, **k: Resposta(buf.getvalue()))
+    assert imagens.baixar("https://image.tmdb.org/t/p/w500/a.png").startswith("data:image/png;base64,")
 
 
 def test_segunda_chamada_usa_o_cache(monkeypatch):
