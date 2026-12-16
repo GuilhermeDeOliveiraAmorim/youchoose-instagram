@@ -3,16 +3,17 @@ name: Semanal
 # Toda segunda, 09:00 em Brasília: completa o calendário, gera os posts da semana, aplica os filtros
 # e abre um PR de aprovação. Nada é publicado aqui: o merge do PR é a aprovação e o publicar.yml publica.
 # Requer em Settings > Actions > General: "Allow GitHub Actions to create and approve pull requests".
-# Segredo opcional: ANTHROPIC_API_KEY (abertura da legenda pela Claude API); sem ele, a legenda sai do YAML.
+# Sem custo de API por padrão: a legenda sai do YAML, determinística. O redator (Claude API, pago por uso) só
+# roda se você marcar "redator" ao disparar à mão E tiver o segredo ANTHROPIC_API_KEY.
 on:
   schedule:
     - cron: "0 12 * * 1"
   workflow_dispatch:
     inputs:
       redator:
-        description: "Abertura da legenda pela Claude API"
+        description: "Abertura da legenda pela Claude API (pago por uso; exige ANTHROPIC_API_KEY)"
         type: boolean
-        default: true
+        default: false
 
 concurrency:
   group: semanal
@@ -37,7 +38,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          python semanal.py --pr ${{ (github.event_name == 'schedule' || inputs.redator) && '--redator' || '' }}
+          python semanal.py --pr ${{ inputs.redator && '--redator' || '' }}
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GH_TOKEN: ${{ github.token }}

@@ -33,7 +33,7 @@ python semanal.py --pr --redator     # gera, filtra e abre o PR de aprovação (
 python filtrar.py                    # confere a fila com os filtros automáticos
 ```
 
-`semanal.py` completa o calendário com listas novas de `conteudo/candidatas/`, gera os posts da janela, coleta o "quem lidera" e abre um PR. Cada post passa por `ig/filtros.py` (símbolos proibidos, fonte da TMDB, tamanho das imagens, horário, um post de feed por dia); reprovado, não entra na fila. O `--redator` pede à Claude API só a primeira linha da legenda (`ANTHROPIC_API_KEY`); sem a chave ou com resposta ruim, vale o texto do YAML. O merge do PR é a aprovação. Workflow: `.github/workflows/semanal.yml`.
+`semanal.py` completa o calendário com listas novas de `conteudo/candidatas/`, gera os posts da janela, coleta o "quem lidera" e abre um PR. Cada post passa por `ig/filtros.py` (símbolos proibidos, fonte da TMDB, tamanho das imagens, horário, um post de feed por dia); reprovado, não entra na fila. O `--redator` (desligado por padrão, também no Actions) pede à Claude API só a primeira linha da legenda e é pago por uso; sem a chave ou com resposta ruim, vale o texto do YAML. O merge do PR é a aprovação. Workflow: `.github/workflows/semanal.yml`.
 
 ## Fluxo
 
