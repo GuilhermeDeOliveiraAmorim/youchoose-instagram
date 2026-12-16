@@ -19,6 +19,10 @@ OPCIONAIS = {
     "texto.html": {"texto": None, "itens": [], "nota": None},
     "cta.html": {"itens": []},
     "duelo.html": {},
+    "duelo_story.html": {},
+    "lider.html": {},
+    "quiz.html": {},
+    "quiz_resposta.html": {},
 }
 
 
@@ -52,15 +56,22 @@ def publicado(blocos):
     return [{"campos": b.get("campos"), "alt": b.get("alt")} for b in blocos]
 
 
+def parse_grade(grade):
+    """Data e hora de "ter 05/01/2027, 18:00" (campo grade do YAML), ou None se não tiver."""
+    m = re.search(r"(\d{2})/(\d{2})/(\d{4}),? (\d{2}):(\d{2})", grade or "")
+    if not m:
+        return None
+    d, mes, a, h, mi = map(int, m.groups())
+    return datetime(a, mes, d, h, mi, tzinfo=config.FUSO)
+
+
 def horario(grade, opcoes, nome):
     """--quando, ou a data e hora da grade do YAML (que segue o calendário de conteúdo)."""
     if opcoes.get("quando"):
         return opcoes["quando"]
-    m = re.search(r"(\d{2})/(\d{2})/(\d{4}),? (\d{2}):(\d{2})", grade or "")
-    if not m:
+    quando = parse_grade(grade)
+    if quando is None:
         raise fonte.ErroFonte(f"{nome}: a grade não tem data e hora ({grade!r}); use --quando")
-    d, mes, a, h, mi = map(int, m.groups())
-    quando = datetime(a, mes, d, h, mi, tzinfo=config.FUSO)
     if quando <= agora():
         raise fonte.ErroFonte(f"{nome}: a data da grade ({quando:%d/%m/%Y %H:%M}) já passou; use --quando")
     return quando
@@ -86,6 +97,10 @@ LIMITES = {
     "texto.html": {"titulo": (44, 40), "texto": (220, 180), "texto com lista": (110, 60), "nota": (85, 75)},
     "cta.html": {"titulo": (40, 40), "texto": (120, 110)},
     "duelo.html": {"titulo": (50, 50)},
+    "duelo_story.html": {"titulo": (50, 50)},
+    "lider.html": {"nome": (40, 40), "titulo": (34, 34)},
+    "quiz.html": {"dica": (90, 90)},
+    "quiz_resposta.html": {"titulo": (40, 40), "detalhe": (60, 60)},
 }
 CHAPEU = 30
 LEGENDA, HASHTAGS = 2200, 30
@@ -121,8 +136,15 @@ def _medir(tpl, c, reel):
         campos.append(("nota", c.get("nota"), lim["nota"][k]))
     elif tpl == "cta.html":
         campos += [("titulo", c["titulo"], lim["titulo"][k]), ("texto", c.get("texto"), lim["texto"][k])]
-    elif tpl == "duelo.html":
+    elif tpl in ("duelo.html", "duelo_story.html"):
         campos += [("titulo_a", c["titulo_a"], lim["titulo"][k]), ("titulo_b", c["titulo_b"], lim["titulo"][k])]
+    elif tpl == "lider.html":
+        campos.append(("nome", c["nome"], lim["nome"][k]))
+        campos += [(f"item {i} titulo", x["titulo"], lim["titulo"][k]) for i, x in enumerate(c["itens"], 1)]
+    elif tpl == "quiz.html":
+        campos.append(("dica", c["dica"], lim["dica"][k]))
+    elif tpl == "quiz_resposta.html":
+        campos += [("titulo", c["titulo"], lim["titulo"][k]), ("detalhe", c["detalhe"], lim["detalhe"][k])]
     return campos
 
 

@@ -10,15 +10,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-import yaml
-
-from ig import config, duelos
-
-class _Dumper(yaml.SafeDumper):
-    """Texto de várias linhas em bloco literal, legível no git."""
-
-
-_Dumper.add_representer(str, lambda d, v: d.represent_scalar("tag:yaml.org,2002:str", v, style="|" if "\n" in v else None))
+from ig import config, duelos, yamlio
 
 CABECALHO = ("# Pauta duelo_filmes: gerado por gerar_duelos.py a partir de uma candidata do app (fonte TMDB).\n"
              "# Texto determinístico, sem IA. Para trocar a legenda de um duelo, edite aqui e gere de novo o post.\n")
@@ -36,12 +28,8 @@ def main():
         sys.exit("--cada-dias precisa ser 1 ou mais")
     candidata = json.loads(a.candidata.read_text(encoding="utf-8"))
     novos = duelos.montar(candidata, inicio, a.cada_dias)
-    existentes = []
-    if a.saida.exists():
-        existentes = (yaml.safe_load(a.saida.read_text(encoding="utf-8")) or {}).get("duelos", [])
-    todos = duelos.mesclar(existentes, novos)
-    a.saida.write_text(CABECALHO + yaml.dump({"pauta": "duelo_filmes", "duelos": todos}, Dumper=_Dumper,
-                                             allow_unicode=True, sort_keys=False, width=110), encoding="utf-8")
+    todos = duelos.mesclar(yamlio.ler(a.saida).get("duelos", []), novos)
+    yamlio.gravar(a.saida, CABECALHO, {"pauta": "duelo_filmes", "duelos": todos})
     print(f"{len(novos)} duelos de '{candidata['lista']['id']}' em {a.saida} ({len(todos)} no total)")
     print(f"primeiro: {novos[0]['grade']}; último: {novos[-1]['grade']}")
 

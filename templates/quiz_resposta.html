@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{# Quiz, slide da resposta: cartaz, título e ano. O cartaz entra como data URI. #}
+{% block estilo %}
+.resposta { margin: auto 0; display: flex; gap: 48px; align-items: center; }
+.resposta img { flex: none; width: 500px; aspect-ratio: 2 / 3; object-fit: cover; border: 3px solid var(--tinta); box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+.resposta .texto { min-width: 0; }
+.resposta h1 { font-size: 76px; overflow-wrap: anywhere; }
+.detalhe { margin-top: 28px; font: 600 30px/1.3 var(--f-dado); color: var(--tinta2); }
+{% endblock %}
+{% block folga %}16{% endblock %}
+{% block corpo %}
+<div class="chapeu">{{ chapeu }}</div>
+<div class="resposta">
+  <img src="{{ poster }}" alt="">
+  <div class="texto"><h1><span class="marca">{{ titulo }}</span></h1><p class="detalhe">{{ detalhe }}</p></div>
+</div>
+{% endblock %}

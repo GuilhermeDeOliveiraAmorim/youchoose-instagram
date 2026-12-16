@@ -1,0 +1,21 @@
+{% extends "duelo.html" %}
+{# Story de duelo, 9:16: os dois cartazes e a pergunta, com faixa livre para a enquete.
+   A API não põe figurinha de enquete: ela é adicionada à mão no app (docs/conceito.md). #}
+{% block estilo %}
+{{ super() }}
+.lado { padding: 24px 36px 20px; }
+.lado img { width: 76%; }
+.lado h2 { font-size: 40px; }
+.vs { top: 300px; }
+.pergunta { font-size: 80px; margin-bottom: 116px; padding-top: 24px; } /* margem livre para a figurinha de enquete */
+{% endblock %}
+{% block rodape_dir %}Fonte: TMDB{% endblock %}
+{% block corpo %}
+<div class="chapeu">{{ chapeu }}</div>
+<div class="duelo">
+  <div class="lado a"><img src="{{ poster_a }}" alt=""><h2>{{ titulo_a }}</h2><span class="ano">{{ ano_a }}</span></div>
+  <div class="lado b"><img src="{{ poster_b }}" alt=""><h2>{{ titulo_b }}</h2><span class="ano">{{ ano_b }}</span></div>
+  <div class="vs">VS</div>
+</div>
+<h1 class="pergunta">Qual você <span class="marca">escolhe?</span></h1>
+{% endblock %}

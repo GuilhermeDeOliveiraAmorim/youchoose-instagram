@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{# Quem lidera: pódio de 3 filmes, com cartaz (data URI), posição e número de duelos reais do site. #}
+{% block estilo %}
+.nome { margin-bottom: 24px; font-size: 64px; line-height: 1; overflow-wrap: anywhere; }
+.podio { display: flex; flex-direction: column; gap: 18px; }
+.linha { display: flex; gap: 32px; align-items: center; padding: 18px; border: 2px solid var(--linha); background: var(--papel2); }
+.linha.primeiro { border-color: var(--marca); }
+.linha img { flex: none; width: 150px; aspect-ratio: 2 / 3; object-fit: cover; }
+.linha .pos { flex: none; width: 92px; font: 800 110px/1 var(--f-titulo); font-stretch: 75%; color: var(--previsto); }
+.linha.primeiro .pos { color: var(--marca); }
+.linha h2 { font-size: 52px; overflow-wrap: anywhere; }
+.linha .duelos { margin-top: 12px; font: 500 26px/1 var(--f-dado); color: var(--tinta3); }
+{% endblock %}
+{% block folga %}16{% endblock %}
+{% block corpo %}
+<div class="chapeu">{{ chapeu }}</div>
+<h1 class="nome">{{ nome }}</h1>
+<div class="podio">
+{% for x in itens %}
+  <div class="linha{% if x.posicao == 1 %} primeiro{% endif %}">
+    <span class="pos">{{ x.posicao }}º</span>
+    <img src="{{ x.poster }}" alt="">
+    <div><h2>{{ x.titulo }}</h2><p class="duelos">{{ x.duelos }} duelos</p></div>
+  </div>
+{% endfor %}
+</div>
+{% endblock %}
