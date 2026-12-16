@@ -15,7 +15,7 @@ import tempfile
 from datetime import datetime
 from pathlib import Path
 
-from ig import config, fila, filtros, fonte, redator, render, video
+from ig import config, fila, filtros, fonte, redator, render, revisao, video
 from ig.pautas import PAUTAS
 from ig.pautas.comum import agora
 
@@ -107,21 +107,12 @@ def abrir_pr(ids, t, n, momento, extras=()):
         git("add", *[f"fila/{i}" for i in ids], *extras)
         git("commit", "-m", f"chore(fila): {assunto}")
         git("push", "-u", "origin", branch)
-        corpo = []
+        posts = []
         for i in ids:
             post = fila.ler(fila.pasta(i))
-            raw = f"https://raw.githubusercontent.com/{repo}/{branch}/fila/{i}"
-            fmt = post.get("formato", "carrossel")
-            corpo.append(f"## {i} ({fmt})\n\nPublica a partir de **{post['agendado_para']}**"
-                         + (f", expira {post['expira_em']}" if post["expira_em"] else "") + "\n")
-            corpo.append(" ".join(f'<img src="{raw}/{img}" width="260">' for img in post["imagens"]))
-            if fmt == "reel":
-                corpo.append(f"\nCapa acima. [Assistir ao vídeo ({post['duracao_s']} s)]({raw}/{post['video']})\n")
-            if post["legenda"]:
-                corpo.append("\n<details><summary>Legenda</summary>\n\n```\n" + post["legenda"] + "\n```\n</details>\n")
-            elif fmt == "story":
-                corpo.append("\nStory não tem legenda.\n")
-        corpo.append("Merge = aprovação. O Actions publica no horário agendado.")
+            problemas = filtros.conferir(post, fila.pasta(i), [x for x in fila.todos() if x["id"] != i] + [post])
+            posts.append((post, f"https://raw.githubusercontent.com/{repo}/{branch}/fila/{i}", problemas))
+        corpo = [revisao.corpo_do_pr(posts)]
         url = subprocess.run(["gh", "pr", "create", "--base", "main", "--head", branch,
                               "--title", assunto[0].upper() + assunto[1:], "--body", "\n".join(corpo)],
                              cwd=config.RAIZ, check=True, text=True, capture_output=True).stdout.strip()

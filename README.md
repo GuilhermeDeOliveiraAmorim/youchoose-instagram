@@ -31,9 +31,10 @@ Pauta nova: um arquivo em `ig/pautas/` com `montar(ano, None, opcoes)`, `SEM_ROD
 python semanal.py --dry-run          # mostra o plano
 python semanal.py --pr --redator     # gera, filtra e abre o PR de aprovação (no Actions, toda segunda)
 python filtrar.py                    # confere a fila com os filtros automáticos
+python revisar.py [<id>]             # pacote de revisão (imagens, legenda, origem, filtros, checklist), sem API
 ```
 
-`semanal.py` completa o calendário com listas novas de `conteudo/candidatas/`, gera os posts da janela, coleta o "quem lidera" e abre um PR. Cada post passa por `ig/filtros.py` (símbolos proibidos, fonte da TMDB, tamanho das imagens, horário, um post de feed por dia); reprovado, não entra na fila. O `--redator` (desligado por padrão, também no Actions) pede à Claude API só a primeira linha da legenda e é pago por uso; sem a chave ou com resposta ruim, vale o texto do YAML. O merge do PR é a aprovação. Workflow: `.github/workflows/semanal.yml`.
+`semanal.py` completa o calendário com listas novas de `conteudo/candidatas/`, gera os posts da janela, coleta o "quem lidera" e abre um PR. Cada post passa por `ig/filtros.py` (símbolos proibidos, fonte da TMDB, tamanho das imagens, horário, um post de feed por dia); reprovado, não entra na fila. O `--redator` (desligado por padrão, também no Actions) pede à Claude API só a primeira linha da legenda e é pago por uso; sem a chave ou com resposta ruim, vale o texto do YAML. O corpo do PR é o pacote de revisão de `ig/revisao.py`: imagens, legenda, texto alternativo, origem dos dados, resultado dos filtros e a checklist do que só uma pessoa confere (por exemplo, a cena do quiz não pode mostrar o título). Quem revisa pode ser você ou o Claude Code na sua máquina (`python revisar.py`), sem custo de API. O merge do PR é a aprovação. Workflow: `.github/workflows/semanal.yml`.
 
 ## Fluxo
 

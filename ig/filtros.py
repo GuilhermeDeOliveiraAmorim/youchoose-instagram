@@ -14,6 +14,17 @@ from .texto import PENDENTE, PROIBIDOS, limites_da_legenda
 
 FEED = ("carrossel", "imagem")
 
+# O que conferir() verifica, em texto, para o pacote de revisão mostrar o que a máquina já cobriu.
+VERIFICACOES = [
+    "sem travessão, ponto central ou bolinha na legenda e no texto alternativo",
+    'sem "A VERIFICAR" no texto',
+    "legenda com até 2200 caracteres e 30 hashtags",
+    'imagem da TMDB com "Fonte: TMDB" na legenda (story: sem legenda)',
+    "imagens existem e têm o tamanho certo (feed 1080x1350, story 1080x1920)",
+    "texto alternativo para cada imagem",
+    "horário no futuro, sem outro post no mesmo minuto e no máximo um post de feed por dia",
+]
+
 
 def _quando(post):
     return datetime.fromisoformat(post["agendado_para"])
