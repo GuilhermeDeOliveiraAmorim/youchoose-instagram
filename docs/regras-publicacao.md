@@ -19,10 +19,14 @@ Revisada em 16/12/2026 por decisão do Guilherme: o perfil volta ao formato de 2
 * **Direito autoral do cartaz e da cena continua do estúdio.** A TMDB não transfere direito. Risco assumido pelo Guilherme; se vier notificação, o post sai do ar no mesmo dia.
 * **Texto de filme (fala, frase, citação):** nunca gerado por IA. Só vale texto com fonte conferida (campo da TMDB como `tagline`, ou fala fornecida pelo Guilherme com a origem). Fala inventada derruba a geração.
 * Sem marca de streaming ou de distribuidora como destaque.
+* **Story não aceita legenda:** a atribuição "Fonte: TMDB" vai escrita na própria imagem (rodapé). A enquete do story é figurinha posta à mão no app; a API não cria.
+* **Cena de quiz:** a imagem de fundo da TMDB costuma vir sem título escrito, mas não há garantia. Quem aprova o PR confere que a cena não entrega o título.
+* **Número só real:** o post "quem lidera" usa o ranking e os duelos que a API do site devolve, com piso de votos (30 duelos no total e 5 por filme do pódio). Abaixo disso o post não é gerado.
+* **Redator (Claude API):** reescreve só a primeira linha da legenda, nunca fato, número ou fonte. Passa por travas (sem travessão, ponto central, hashtag, número novo); falhou, vale o texto do YAML.
 
 ## Promessas e tom
 
-* O ranking é o do usuário, calculado por Elo a partir das escolhas dele. Nunca "o melhor filme", "ranking oficial" ou "a crítica decidiu".
+* O ranking é geral: um só por lista, calculado por Elo a partir dos votos de todo mundo. Nunca "seu ranking" nem "ranking personalizado". Nunca "o melhor filme", "ranking oficial" ou "a crítica decidiu".
 * Honestidade antes de tudo: sem urgência inventada, sem "garantido", sem prometer o que o app não faz.
 * Duelo não ridiculariza filme, elenco, diretor ou quem gosta dele. Sem spoiler na capa.
 * CTA único por post (votar no uchoose.net). Dois CTAs valem zero.

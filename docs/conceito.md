@@ -28,6 +28,8 @@ Base do app (`contexto/identidade-visual.md`: fundo escuro, verde neon `#39FF14`
 6. **Publicação:** Actions semanal.
 
 ## Pontos abertos
-* Quiz de cena: sem arquivo de vídeo não há frame com legenda. Proposta: backdrop da TMDB (sem legenda) mais dica verificável (`tagline`, ano, gênero); a fala fica para exceção manual.
+* Quiz de cena (feito): backdrop da TMDB sem legenda mais dica verificável (ano e letras do título); a fala fica para exceção manual. A cena às vezes pode trazer o título escrito: conferir no PR.
+* Status (16/12/2026): duelo, story de duelo, quiz de cena, quem lidera, filtros, rotina semanal e redator estão prontos e testados. Falta ligar: remote público no GitHub, segredos `ANTHROPIC_API_KEY` e `IG_TOKEN`, e a opção "Allow GitHub Actions to create pull requests".
+* Enquete do story: a API não cria figurinha; o story deixa folga e a enquete é posta à mão.
 * Termos da TMDB sobre republicar imagem em rede social: a verificar.
 * Nível de autonomia: o Guilherme escolheu "autônomo com filtros". Enquanto o repo não tem remote, token e segredos, nada publica.
