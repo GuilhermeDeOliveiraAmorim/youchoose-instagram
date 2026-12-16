@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block folga %}24{% endblock %}
+{% block estilo %}
+.corpo { padding-bottom: 24px; }
+.texto { font: 400 40px/1.35 var(--f-texto); color: var(--tinta2); margin-top: 36px; max-width: 30ch; }
+ul { list-style: none; margin-top: auto; border-top: 2px solid var(--tinta); }
+li { padding: 26px 0; border-bottom: 1px solid var(--linha); font: 400 34px/1.35 var(--f-texto); color: var(--tinta2); display: flex; gap: 24px; align-items: baseline; }
+li b { font: 700 24px/1 var(--f-dado); color: var(--tinta); min-width: 48px; }
+li.oculto { visibility: hidden; }
+.texto.so { font-size: 46px; line-height: 1.3; color: var(--tinta); margin-top: auto; padding-top: 28px; border-top: 2px solid var(--tinta); max-width: none; }
+.texto.so span { display: block; max-width: 30ch; }
+{% endblock %}
+{% block corpo %}
+{% set rev = revelados if revelados is defined and revelados is not none else (itens or [])|length %}
+<div class="chapeu">{{ chapeu }}</div>
+<h2>{{ titulo }}</h2>
+{% if texto %}<p class="texto{% if not itens %} so{% endif %}">{% if itens %}{{ texto }}{% else %}<span>{{ texto }}</span>{% endif %}</p>{% endif %}
+{% if itens %}<ul>{% for item in itens %}<li{% if loop.index > rev %} class="oculto"{% endif %}><b>{{ "%02d"|format(loop.index) }}</b><span>{{ item }}</span></li>{% endfor %}</ul>{% endif %}
+{% if nota %}<p class="nota" style="margin-top:{{ '20px' if itens or texto else 'auto' }}">{{ nota }}</p>{% endif %}
+{% endblock %}

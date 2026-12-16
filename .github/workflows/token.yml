@@ -1,0 +1,27 @@
+name: Renovar token
+
+# Só para token do login do Instagram (começa com IG): vale 60 dias e é renovado aqui.
+# Com token de sistema do login unificado (começa com EA, não expira) o script sai sem fazer nada. Precisa do segredo GH_PAT: token fine-grained deste repositório com permissão "Secrets: read and write".
+on:
+  schedule:
+    - cron: "0 10 * * 1"
+  workflow_dispatch:
+
+jobs:
+  renovar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-ci.txt
+      - id: novo
+        run: python renovar_token.py
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_LOGIN: ${{ vars.IG_LOGIN }}
+      - if: steps.novo.outputs.token != ''
+        run: gh secret set IG_TOKEN --body "${{ steps.novo.outputs.token }}" --repo "${{ github.repository }}"
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}

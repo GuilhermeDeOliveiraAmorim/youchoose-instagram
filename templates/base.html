@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: "Archivo"; src: url("{{ FONTES }}/Archivo.ttf"); font-weight: 100 900; font-stretch: 62% 125%; }
+@font-face { font-family: "Plex Mono"; src: url("{{ FONTES }}/IBMPlexMono-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Plex Mono"; src: url("{{ FONTES }}/IBMPlexMono-Medium.ttf"); font-weight: 500; }
+@font-face { font-family: "Plex Mono"; src: url("{{ FONTES }}/IBMPlexMono-SemiBold.ttf"); font-weight: 600; }
+@font-face { font-family: "Plex Mono"; src: url("{{ FONTES }}/IBMPlexMono-Bold.ttf"); font-weight: 700; }
+/* Cores do tema do site (src/app/theme.ts do youchoose): fundo escuro, azul e verde neon. */
+:root {
+  --papel: #0a0a0f; --papel2: #12121a; --grade: rgba(0,194,255,.06);
+  --tinta: #f0f0f0; --tinta2: #c4c4d4; --tinta3: #8888aa; --linha: #2a2a44;
+  --previsto: #00C2FF; --gramado: #39FF14; --marca: #39FF14; --marca-fundo: rgba(57,255,20,.28); --erro: #ff4d4d;
+  --f-titulo: "Archivo", "Arial Narrow", sans-serif; --f-texto: "Archivo", Arial, sans-serif; --f-dado: "Plex Mono", monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: {{ tela.largura }}px; height: {{ tela.altura }}px; overflow: hidden; }
+body {
+  background-color: var(--papel); color: var(--tinta); font-family: var(--f-texto);
+  background-image: linear-gradient(var(--grade) 1px, transparent 1px), linear-gradient(90deg, var(--grade) 1px, transparent 1px);
+  background-size: 24px 24px; background-position: -1px -1px;
+  -webkit-font-smoothing: antialiased;
+}
+.slide { position: absolute; inset: {{ tela.faixa_topo }}px {{ tela.faixa_direita }}px {{ tela.faixa_base }}px 0; padding: 72px 72px 64px; display: flex; flex-direction: column; }
+.chamada { margin-top: 32px; padding: 22px 28px; border: 2px solid var(--tinta); background: var(--marca); font: 600 30px/1.25 var(--f-dado); color: #0a0a0f; }
+.topo { display: flex; justify-content: space-between; align-items: baseline; font: 500 22px/1 var(--f-dado); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta2); padding-bottom: 20px; border-bottom: 2px solid var(--tinta); }
+.topo b { color: var(--tinta); font-weight: 700; }
+.corpo { flex: 1; display: flex; flex-direction: column; padding-top: 48px; min-height: 0; }
+.rodape { display: flex; justify-content: space-between; align-items: baseline; font: 500 22px/1 var(--f-dado); color: var(--tinta3); padding-top: 20px; border-top: 1px solid var(--linha); }
+.rodape .site { color: var(--tinta); font-weight: 600; }
+.chapeu { font: 600 26px/1 var(--f-dado); letter-spacing: .1em; text-transform: uppercase; color: var(--previsto); margin-bottom: 20px; }
+h1 { font: 800 112px/0.94 var(--f-titulo); font-stretch: 75%; letter-spacing: -.01em; text-transform: uppercase; }
+h2 { font: 800 76px/0.98 var(--f-titulo); font-stretch: 75%; text-transform: uppercase; letter-spacing: -.005em; }
+.marca { color: #0a0a0f; background: var(--marca); padding: 0 .12em; }
+.dado { font-family: var(--f-dado); }
+.lead { font: 400 36px/1.35 var(--f-texto); color: var(--tinta2); max-width: 26ch; }
+.nota { font: italic 400 26px/1.4 var(--f-texto); color: var(--tinta3); }
+.etiqueta { font: 600 20px/1 var(--f-dado); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta3); }
+{% block estilo %}{% endblock %}
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="topo"><span><b>YouChoose</b></span><span>{% block topo_dir %}{% if topo_dir is defined and topo_dir %}{{ topo_dir }}{% else %}{{ PERFIL }}{% endif %}{% endblock %}</span></header>
+  <main class="corpo" data-folga="{% block folga %}0{% endblock %}">{% block corpo %}{% endblock %}</main>
+  {% if chamada %}<div class="chamada">{{ chamada }}</div>{% endif %}
+  <footer class="rodape"><span class="site">{{ DOMINIO }}</span><span>{% block rodape_dir %}{% if pagina %}{{ pagina }}/{{ paginas }}{% if pagina < paginas %} &nbsp;arraste →{% endif %}{% endif %}{% endblock %}</span></footer>
+</div>
+</body>
+</html>

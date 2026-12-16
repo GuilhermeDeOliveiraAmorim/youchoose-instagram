@@ -1,0 +1,32 @@
+# Pauta "duelo": texto do copywriter. Exemplo para o gerador funcionar; troque pelos filmes reais.
+# Checklist da skill copy-persuasiva antes de gerar: hook sem som, uma ideia, um CTA, sem travessão.
+pauta: duelo
+
+duelos:
+  - id: exemplo
+    grade: "sex 01/01/2027, 18:00"
+    legenda: |
+      Dois filmes, uma escolha. Qual fica?
+
+      Vote no uchoose.net e monte o seu ranking.
+
+      #YouChoose #Filmes #Cinema
+    slides:
+      - template: capa_pergunta.html
+        alt: "Capa com a pergunta: qual filme você escolhe?"
+        campos:
+          chapeu: "Duelo"
+          titulo: "Qual você escolhe?"
+          marca: "Só um fica."
+      - template: texto.html
+        alt: "Slide com os dois filmes do duelo."
+        campos:
+          chapeu: "Os dois lados"
+          titulo: "Filme A ou Filme B"
+          texto: "Troque pelos títulos reais e por um motivo para cada lado."
+      - template: cta.html
+        alt: "Chamada para votar no uchoose.net."
+        campos:
+          chapeu: "Sua vez"
+          titulo: "Escolha e veja o ranking"
+          texto: "Compare dois filmes por vez e monte o seu ranking."
