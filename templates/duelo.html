@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{# Duelo: dois lados, ciano (A) e rosa-choque (B), sobre a base escura do app. Cartaz entra como data URI. #}
+{% block estilo %}
+:root { --lado-a: #03AEDA; --lado-b: #FF1AAA; }
+.duelo { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 0; min-height: 0; }
+.lado { display: flex; flex-direction: column; align-items: center; padding: 28px 44px 24px; min-width: 0; }
+.lado.a { background: var(--lado-a); }
+.lado.b { background: var(--lado-b); }
+.lado img { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+.lado h2 { margin-top: 24px; font-size: 44px; line-height: 1; min-height: 2em; display: flex; align-items: center; text-align: center; color: #0a0a0f; max-width: 100%; overflow-wrap: anywhere; }
+.lado .ano { margin-top: 14px; font: 600 28px/1 var(--f-dado); color: #0a0a0f; letter-spacing: .06em; }
+.vs { position: absolute; left: 50%; top: 320px; transform: translate(-50%, -50%); width: 96px; height: 96px; border-radius: 50%; background: var(--papel); color: var(--tinta); border: 4px solid var(--tinta); display: flex; align-items: center; justify-content: center; font: 800 38px/1 var(--f-titulo); font-stretch: 75%; letter-spacing: .02em; }
+.pergunta { margin-top: auto; padding-top: 24px; margin-bottom: 32px; font-size: 92px; line-height: .94; }
+{% endblock %}
+{% block folga %}16{% endblock %}
+{% block corpo %}
+<div class="chapeu">{{ chapeu }}</div>
+<div class="duelo">
+  <div class="lado a"><img src="{{ poster_a }}" alt=""><h2>{{ titulo_a }}</h2><span class="ano">{{ ano_a }}</span></div>
+  <div class="lado b"><img src="{{ poster_b }}" alt=""><h2>{{ titulo_b }}</h2><span class="ano">{{ ano_b }}</span></div>
+  <div class="vs">VS</div>
+</div>
+<h1 class="pergunta">Qual você <span class="marca">escolhe?</span></h1>
+{% endblock %}

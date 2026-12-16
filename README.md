@@ -4,10 +4,20 @@ Automação do [@youchoose.app](https://www.instagram.com/youchoose.app/): gera 
 
 **Estado (16/12/2026):** montado só local. Sem remote, sem token, nenhum post na fila. A pauta `duelo` tem um duelo de exemplo para o gerador funcionar; troque por filmes reais antes de publicar.
 
+## Duelos em série (round-robin)
+
+```
+.venv/bin/python gerar_duelos.py ../youchoose/data/candidatas/<diretor>.json --inicio "2027-01-05 18:00" --cada-dias 2
+.venv/bin/python gerar.py duelo_filmes --episodio <id>
+```
+
+Gera todos os confrontos de uma lista (cada par uma vez, lados alternados) em `conteudo/duelo_filmes.yaml`. Imagens e dados vêm da TMDB (uso não comercial). Testes: `.venv/bin/pip install -r requirements-dev.txt && .venv/bin/python -m pytest`.
+
 ## Pautas
 
 | Pauta | Formato | Quando publica | O que mostra |
 | --- | --- | --- | --- |
+| `duelo_filmes` | carrossel, 2 slides (cartazes lado a lado com a pergunta, convite a votar) | data do campo `grade` | duelo de uma lista de filmes, gerado por `gerar_duelos.py` a partir de uma candidata do repo `youchoose`; cartazes baixados da TMDB (só `image.tmdb.org`) e legenda com "Fonte: TMDB" |
 | `duelo` | carrossel, 3 slides (capa com a pergunta, os dois lados, convite a votar) | data do campo `grade` do duelo, ou `--quando` | dois filmes frente a frente e a chamada para o uchoose.net |
 
 Pauta nova: um arquivo em `ig/pautas/` com `montar(ano, None, opcoes)`, `SEM_RODADA = True`, o registro em `ig/pautas/__init__.py` e o texto em `conteudo/<pauta>.yaml`. O formato sai do campo `formato` do dict (carrossel por padrão, `story` ou `reel`); o contrato está no docstring de `ig/pautas/__init__.py`. Regras em `docs/regras-publicacao.md`.

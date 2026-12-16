@@ -18,4 +18,4 @@ Telas: feed 1080 x 1350 (4:5); story e reel 1080 x 1920 (9:16), com conteúdo en
 
 Os limites vieram do Cartola em Dados, medidos com a fonte Source Serif 4. O YouChoose usa Archivo no corpo (`templates/base.html`), que é mais larga ou mais estreita conforme o texto: se um slide estourar com texto dentro do limite, reduza o limite aqui e em `LIMITES`.
 
-Templates que existem: `capa_pergunta.html`, `texto.html`, `cta.html` (base em `base.html`). Precisa de outro layout (duelo lado a lado, por exemplo): abrir pelo `diretor-de-arte`, implementar pelo `dev-pautas`.
+Templates que existem: `capa_pergunta.html`, `texto.html`, `cta.html`, `duelo.html` (base em `base.html`). `duelo.html` mostra dois cartazes lado a lado (ciano e rosa-choque); limite de 50 caracteres por título. Precisa de outro layout (duelo lado a lado, por exemplo): abrir pelo `diretor-de-arte`, implementar pelo `dev-pautas`.

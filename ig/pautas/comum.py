@@ -25,6 +25,7 @@ def numerar(slides):
 
 def legenda(*blocos):
     texto = "\n\n".join(b.strip() for b in blocos if b and b.strip())
-    if "—" in texto:
-        raise ValueError("legenda com travessão")
+    for simbolo, nome in (("—", "travessão"), ("·", "ponto central"), ("•", "bolinha")):
+        if simbolo in texto:
+            raise ValueError(f"legenda com {nome}")
     return texto

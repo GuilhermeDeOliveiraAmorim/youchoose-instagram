@@ -10,8 +10,9 @@ montar(ano, None, opcoes) devolve um dict com:
 O YouChoose não tem rodada: toda pauta tem SEM_RODADA = True e lê o texto de conteudo/<pauta>.yaml.
 Pauta nova: um módulo aqui, o YAML em conteudo/ e a entrada em PAUTAS.
 """
-from . import duelo
+from . import duelo, duelo_filmes
 
 PAUTAS = {
     "duelo": duelo,
+    "duelo_filmes": duelo_filmes,
 }

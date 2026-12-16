@@ -1,0 +1,648 @@
+# Pauta duelo_filmes: gerado por gerar_duelos.py a partir de uma candidata do app (fonte TMDB).
+# Texto determinístico, sem IA. Para trocar a legenda de um duelo, edite aqui e gere de novo o post.
+pauta: duelo_filmes
+duelos:
+- id: denis-villeneuve-arrival-vs-incendies
+  lista: denis-villeneuve
+  grade: ter 05/01/2027, 18:00
+  chapeu: Denis Villeneuve
+  filmes:
+  - id: arrival
+    titulo: Arrival
+    ano: 2016
+    tmdb_id: 329865
+    poster: https://image.tmdb.org/t/p/w500/pEzNVQfdzYDzVK0XqxERIw2x2se.jpg
+  - id: incendies
+    titulo: Incendies
+    ano: 2010
+    tmdb_id: 46738
+    poster: https://image.tmdb.org/t/p/w500/yH6DAQVgbyj72S66gN4WWVoTjuf.jpg
+  legenda: |-
+    Arrival ou Incendies?
+
+    Dois filmes de Denis Villeneuve, uma escolha. Vote no uchoose.net e monte o seu ranking.
+
+    Fonte: TMDB (imagens e dados dos filmes)
+
+    #YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe
+- id: denis-villeneuve-enemy-vs-dune
+  lista: denis-villeneuve
+  grade: qui 07/01/2027, 18:00
+  chapeu: Denis Villeneuve
+  filmes:
+  - id: enemy
+    titulo: Enemy
+    ano: 2014
+    tmdb_id: 181886
+    poster: https://image.tmdb.org/t/p/w500/vf40tyDRKZsBmaLsYeopzfFLzLx.jpg
+  - id: dune
+    titulo: Dune
+    ano: 2021
+    tmdb_id: 438631
+    poster: https://image.tmdb.org/t/p/w500/v1tRXZ4JtD2Iv6fjkPvT4GiwslV.jpg
+  legenda: |-
+    Enemy ou Dune?
+
+    Dois filmes de Denis Villeneuve, uma escolha. Vote no uchoose.net e monte o seu ranking.
+
+    Fonte: TMDB (imagens e dados dos filmes)
+
+    #YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe
+- id: denis-villeneuve-blade-runner-2049-vs-dune-part-two
+  lista: denis-villeneuve
+  grade: sáb 09/01/2027, 18:00
+  chapeu: Denis Villeneuve
+  filmes:
+  - id: blade-runner-2049
+    titulo: Blade Runner 2049
+    ano: 2017
+    tmdb_id: 335984
+    poster: https://image.tmdb.org/t/p/w500/gajva2L0rPYkEWjzgFlBXCAVBE5.jpg
+  - id: dune-part-two
+    titulo: 'Dune: Part Two'
+    ano: 2024
+    tmdb_id: 693134
+    poster: https://image.tmdb.org/t/p/w500/6izwz7rsy95ARzTR3poZ8H6c5pp.jpg
+  legenda: |-
+    Blade Runner 2049 ou Dune: Part Two?
+
+    Dois filmes de Denis Villeneuve, uma escolha. Vote no uchoose.net e monte o seu ranking.
+
+    Fonte: TMDB (imagens e dados dos filmes)
+
+    #YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe
+- id: denis-villeneuve-sicario-vs-prisoners
+  lista: denis-villeneuve
+  grade: seg 11/01/2027, 18:00
+  chapeu: Denis Villeneuve
+  filmes:
+  - id: sicario
+    titulo: Sicario
+    ano: 2015
+    tmdb_id: 273481
+    poster: https://image.tmdb.org/t/p/w500/lz8vNyXeidqqOdJW9ZjnDAMb5Vr.jpg
+  - id: prisoners
+    titulo: Prisoners
+    ano: 2013
+    tmdb_id: 146233
+    poster: https://image.tmdb.org/t/p/w500/uhviyknTT5cEQXbn6vWIqfM4vGm.jpg
+  legenda: |-
+    Sicario ou Prisoners?
+
+    Dois filmes de Denis Villeneuve, uma escolha. Vote no uchoose.net e monte o seu ranking.
+
+    Fonte: TMDB (imagens e dados dos filmes)
+
+    #YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe
+- id: denis-villeneuve-enemy-vs-arrival
+  lista: denis-villeneuve
+  grade: qua 13/01/2027, 18:00
+  chapeu: Denis Villeneuve
+  filmes:
+  - id: enemy
+    titulo: Enemy
+    ano: 2014
+    tmdb_id: 181886
+    poster: https://image.tmdb.org/t/p/w500/vf40tyDRKZsBmaLsYeopzfFLzLx.jpg
+  - id: arrival
+    titulo: Arrival
+    ano: 2016
+    tmdb_id: 329865
+    poster: https://image.tmdb.org/t/p/w500/pEzNVQfdzYDzVK0XqxERIw2x2se.jpg
+  legenda: |-
+    Enemy ou Arrival?
+
+    Dois filmes de Denis Villeneuve, uma escolha. Vote no uchoose.net e monte o seu ranking.
+
+    Fonte: TMDB (imagens e dados dos filmes)
+
+    #YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe
+- id: denis-villeneuve-dune-part-two-vs-incendies
+  lista: denis-villeneuve
+  grade: sex 15/01/2027, 18:00
+  chapeu: Denis Villeneuve
+  filmes:
+  - id: dune-part-two
+    titulo: 'Dune: Part Two'
+    ano: 2024
+    tmdb_id: 693134
+    poster: https://image.tmdb.org/t/p/w500/6izwz7rsy95ARzTR3poZ8H6c5pp.jpg
+  - id: incendies
+    titulo: Incendies
+    ano: 2010
+    tmdb_id: 46738
+    poster: https://image.tmdb.org/t/p/w500/yH6DAQVgbyj72S66gN4WWVoTjuf.jpg
+  legenda: |-
+    Dune: Part Two ou Incendies?
+
+    Dois filmes de Denis Villeneuve, uma escolha. Vote no uchoose.net e monte o seu ranking.
+
+    Fonte: TMDB (imagens e dados dos filmes)
+
+    #YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe
+- id: denis-villeneuve-dune-vs-sicario
+  lista: denis-villeneuve
+  grade: dom 17/01/2027, 18:00
+  chapeu: Denis Villeneuve
+  filmes:
+  - id: dune
+    titulo: Dune
+    ano: 2021
+    tmdb_id: 438631
+    poster: https://image.tmdb.org/t/p/w500/v1tRXZ4JtD2Iv6fjkPvT4GiwslV.jpg
+  - id: sicario
+    titulo: Sicario
+    ano: 2015
+    tmdb_id: 273481
+    poster: https://image.tmdb.org/t/p/w500/lz8vNyXeidqqOdJW9ZjnDAMb5Vr.jpg
+  legenda: |-
+    Dune ou Sicario?
+
+    Dois filmes de Denis Villeneuve, uma escolha. Vote no uchoose.net e monte o seu ranking.
+
+    Fonte: TMDB (imagens e dados dos filmes)
+
+    #YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe
+- id: denis-villeneuve-prisoners-vs-blade-runner-2049
+  lista: denis-villeneuve
+  grade: ter 19/01/2027, 18:00
+  chapeu: Denis Villeneuve
+  filmes:
+  - id: prisoners
+    titulo: Prisoners
+    ano: 2013
+    tmdb_id: 146233
+    poster: https://image.tmdb.org/t/p/w500/uhviyknTT5cEQXbn6vWIqfM4vGm.jpg
+  - id: blade-runner-2049
+    titulo: Blade Runner 2049
+    ano: 2017
+    tmdb_id: 335984
+    poster: https://image.tmdb.org/t/p/w500/gajva2L0rPYkEWjzgFlBXCAVBE5.jpg
+  legenda: |-
+    Prisoners ou Blade Runner 2049?
+
+    Dois filmes de Denis Villeneuve, uma escolha. Vote no uchoose.net e monte o seu ranking.
+
+    Fonte: TMDB (imagens e dados dos filmes)
+
+    #YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe
+- id: denis-villeneuve-arrival-vs-dune-part-two
+  lista: denis-villeneuve
+  grade: qui 21/01/2027, 18:00
+  chapeu: Denis Villeneuve
+  filmes:
+  - id: arrival
+    titulo: Arrival
+    ano: 2016
+    tmdb_id: 329865
+    poster: https://image.tmdb.org/t/p/w500/pEzNVQfdzYDzVK0XqxERIw2x2se.jpg
+  - id: dune-part-two
+    titulo: 'Dune: Part Two'
+    ano: 2024
+    tmdb_id: 693134
+    poster: https://image.tmdb.org/t/p/w500/6izwz7rsy95ARzTR3poZ8H6c5pp.jpg
+  legenda: |-
+    Arrival ou Dune: Part Two?
+
+    Dois filmes de Denis Villeneuve, uma escolha. Vote no uchoose.net e monte o seu ranking.
+
+    Fonte: TMDB (imagens e dados dos filmes)
+
+    #YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe
+- id: denis-villeneuve-sicario-vs-enemy
+  lista: denis-villeneuve
+  grade: sáb 23/01/2027, 18:00
+  chapeu: Denis Villeneuve
+  filmes:
+  - id: sicario
+    titulo: Sicario
+    ano: 2015
+    tmdb_id: 273481
+    poster: https://image.tmdb.org/t/p/w500/lz8vNyXeidqqOdJW9ZjnDAMb5Vr.jpg
+  - id: enemy
+    titulo: Enemy
+    ano: 2014
+    tmdb_id: 181886
+    poster: https://image.tmdb.org/t/p/w500/vf40tyDRKZsBmaLsYeopzfFLzLx.jpg
+  legenda: |-
+    Sicario ou Enemy?
+
+    Dois filmes de Denis Villeneuve, uma escolha. Vote no uchoose.net e monte o seu ranking.
+
+    Fonte: TMDB (imagens e dados dos filmes)
+
+    #YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe
+- id: denis-villeneuve-incendies-vs-prisoners
+  lista: denis-villeneuve
+  grade: seg 25/01/2027, 18:00
+  chapeu: Denis Villeneuve
+  filmes:
+  - id: incendies
+    titulo: Incendies
+    ano: 2010
+    tmdb_id: 46738
+    poster: https://image.tmdb.org/t/p/w500/yH6DAQVgbyj72S66gN4WWVoTjuf.jpg
+  - id: prisoners
+    titulo: Prisoners
+    ano: 2013
+    tmdb_id: 146233
+    poster: https://image.tmdb.org/t/p/w500/uhviyknTT5cEQXbn6vWIqfM4vGm.jpg
+  legenda: |-
+    Incendies ou Prisoners?
+
+    Dois filmes de Denis Villeneuve, uma escolha. Vote no uchoose.net e monte o seu ranking.
+
+    Fonte: TMDB (imagens e dados dos filmes)
+
+    #YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe
+- id: denis-villeneuve-blade-runner-2049-vs-dune
+  lista: denis-villeneuve
+  grade: qua 27/01/2027, 18:00
+  chapeu: Denis Villeneuve
+  filmes:
+  - id: blade-runner-2049
+    titulo: Blade Runner 2049
+    ano: 2017
+    tmdb_id: 335984
+    poster: https://image.tmdb.org/t/p/w500/gajva2L0rPYkEWjzgFlBXCAVBE5.jpg
+  - id: dune
+    titulo: Dune
+    ano: 2021
+    tmdb_id: 438631
+    poster: https://image.tmdb.org/t/p/w500/v1tRXZ4JtD2Iv6fjkPvT4GiwslV.jpg
+  legenda: |-
+    Blade Runner 2049 ou Dune?
+
+    Dois filmes de Denis Villeneuve, uma escolha. Vote no uchoose.net e monte o seu ranking.
+
+    Fonte: TMDB (imagens e dados dos filmes)
+
+    #YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe
+- id: denis-villeneuve-sicario-vs-arrival
+  lista: denis-villeneuve
+  grade: sex 29/01/2027, 18:00
+  chapeu: Denis Villeneuve
+  filmes:
+  - id: sicario
+    titulo: Sicario
+    ano: 2015
+    tmdb_id: 273481
+    poster: https://image.tmdb.org/t/p/w500/lz8vNyXeidqqOdJW9ZjnDAMb5Vr.jpg
+  - id: arrival
+    titulo: Arrival
+    ano: 2016
+    tmdb_id: 329865
+    poster: https://image.tmdb.org/t/p/w500/pEzNVQfdzYDzVK0XqxERIw2x2se.jpg
+  legenda: |-
+    Sicario ou Arrival?
+
+    Dois filmes de Denis Villeneuve, uma escolha. Vote no uchoose.net e monte o seu ranking.
+
+    Fonte: TMDB (imagens e dados dos filmes)
+
+    #YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe
+- id: denis-villeneuve-prisoners-vs-dune-part-two
+  lista: denis-villeneuve
+  grade: dom 31/01/2027, 18:00
+  chapeu: Denis Villeneuve
+  filmes:
+  - id: prisoners
+    titulo: Prisoners
+    ano: 2013
+    tmdb_id: 146233
+    poster: https://image.tmdb.org/t/p/w500/uhviyknTT5cEQXbn6vWIqfM4vGm.jpg
+  - id: dune-part-two
+    titulo: 'Dune: Part Two'
+    ano: 2024
+    tmdb_id: 693134
+    poster: https://image.tmdb.org/t/p/w500/6izwz7rsy95ARzTR3poZ8H6c5pp.jpg
+  legenda: |-
+    Prisoners ou Dune: Part Two?
+
+    Dois filmes de Denis Villeneuve, uma escolha. Vote no uchoose.net e monte o seu ranking.
+
+    Fonte: TMDB (imagens e dados dos filmes)
+
+    #YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe
+- id: denis-villeneuve-enemy-vs-blade-runner-2049
+  lista: denis-villeneuve
+  grade: ter 02/02/2027, 18:00
+  chapeu: Denis Villeneuve
+  filmes:
+  - id: enemy
+    titulo: Enemy
+    ano: 2014
+    tmdb_id: 181886
+    poster: https://image.tmdb.org/t/p/w500/vf40tyDRKZsBmaLsYeopzfFLzLx.jpg
+  - id: blade-runner-2049
+    titulo: Blade Runner 2049
+    ano: 2017
+    tmdb_id: 335984
+    poster: https://image.tmdb.org/t/p/w500/gajva2L0rPYkEWjzgFlBXCAVBE5.jpg
+  legenda: |-
+    Enemy ou Blade Runner 2049?
+
+    Dois filmes de Denis Villeneuve, uma escolha. Vote no uchoose.net e monte o seu ranking.
+
+    Fonte: TMDB (imagens e dados dos filmes)
+
+    #YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe
+- id: denis-villeneuve-dune-vs-incendies
+  lista: denis-villeneuve
+  grade: qui 04/02/2027, 18:00
+  chapeu: Denis Villeneuve
+  filmes:
+  - id: dune
+    titulo: Dune
+    ano: 2021
+    tmdb_id: 438631
+    poster: https://image.tmdb.org/t/p/w500/v1tRXZ4JtD2Iv6fjkPvT4GiwslV.jpg
+  - id: incendies
+    titulo: Incendies
+    ano: 2010
+    tmdb_id: 46738
+    poster: https://image.tmdb.org/t/p/w500/yH6DAQVgbyj72S66gN4WWVoTjuf.jpg
+  legenda: |-
+    Dune ou Incendies?
+
+    Dois filmes de Denis Villeneuve, uma escolha. Vote no uchoose.net e monte o seu ranking.
+
+    Fonte: TMDB (imagens e dados dos filmes)
+
+    #YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe
+- id: denis-villeneuve-arrival-vs-prisoners
+  lista: denis-villeneuve
+  grade: sáb 06/02/2027, 18:00
+  chapeu: Denis Villeneuve
+  filmes:
+  - id: arrival
+    titulo: Arrival
+    ano: 2016
+    tmdb_id: 329865
+    poster: https://image.tmdb.org/t/p/w500/pEzNVQfdzYDzVK0XqxERIw2x2se.jpg
+  - id: prisoners
+    titulo: Prisoners
+    ano: 2013
+    tmdb_id: 146233
+    poster: https://image.tmdb.org/t/p/w500/uhviyknTT5cEQXbn6vWIqfM4vGm.jpg
+  legenda: |-
+    Arrival ou Prisoners?
+
+    Dois filmes de Denis Villeneuve, uma escolha. Vote no uchoose.net e monte o seu ranking.
+
+    Fonte: TMDB (imagens e dados dos filmes)
+
+    #YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe
+- id: denis-villeneuve-blade-runner-2049-vs-sicario
+  lista: denis-villeneuve
+  grade: seg 08/02/2027, 18:00
+  chapeu: Denis Villeneuve
+  filmes:
+  - id: blade-runner-2049
+    titulo: Blade Runner 2049
+    ano: 2017
+    tmdb_id: 335984
+    poster: https://image.tmdb.org/t/p/w500/gajva2L0rPYkEWjzgFlBXCAVBE5.jpg
+  - id: sicario
+    titulo: Sicario
+    ano: 2015
+    tmdb_id: 273481
+    poster: https://image.tmdb.org/t/p/w500/lz8vNyXeidqqOdJW9ZjnDAMb5Vr.jpg
+  legenda: |-
+    Blade Runner 2049 ou Sicario?
+
+    Dois filmes de Denis Villeneuve, uma escolha. Vote no uchoose.net e monte o seu ranking.
+
+    Fonte: TMDB (imagens e dados dos filmes)
+
+    #YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe
+- id: denis-villeneuve-dune-part-two-vs-dune
+  lista: denis-villeneuve
+  grade: qua 10/02/2027, 18:00
+  chapeu: Denis Villeneuve
+  filmes:
+  - id: dune-part-two
+    titulo: 'Dune: Part Two'
+    ano: 2024
+    tmdb_id: 693134
+    poster: https://image.tmdb.org/t/p/w500/6izwz7rsy95ARzTR3poZ8H6c5pp.jpg
+  - id: dune
+    titulo: Dune
+    ano: 2021
+    tmdb_id: 438631
+    poster: https://image.tmdb.org/t/p/w500/v1tRXZ4JtD2Iv6fjkPvT4GiwslV.jpg
+  legenda: |-
+    Dune: Part Two ou Dune?
+
+    Dois filmes de Denis Villeneuve, uma escolha. Vote no uchoose.net e monte o seu ranking.
+
+    Fonte: TMDB (imagens e dados dos filmes)
+
+    #YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe
+- id: denis-villeneuve-incendies-vs-enemy
+  lista: denis-villeneuve
+  grade: sex 12/02/2027, 18:00
+  chapeu: Denis Villeneuve
+  filmes:
+  - id: incendies
+    titulo: Incendies
+    ano: 2010
+    tmdb_id: 46738
+    poster: https://image.tmdb.org/t/p/w500/yH6DAQVgbyj72S66gN4WWVoTjuf.jpg
+  - id: enemy
+    titulo: Enemy
+    ano: 2014
+    tmdb_id: 181886
+    poster: https://image.tmdb.org/t/p/w500/vf40tyDRKZsBmaLsYeopzfFLzLx.jpg
+  legenda: |-
+    Incendies ou Enemy?
+
+    Dois filmes de Denis Villeneuve, uma escolha. Vote no uchoose.net e monte o seu ranking.
+
+    Fonte: TMDB (imagens e dados dos filmes)
+
+    #YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe
+- id: denis-villeneuve-blade-runner-2049-vs-arrival
+  lista: denis-villeneuve
+  grade: dom 14/02/2027, 18:00
+  chapeu: Denis Villeneuve
+  filmes:
+  - id: blade-runner-2049
+    titulo: Blade Runner 2049
+    ano: 2017
+    tmdb_id: 335984
+    poster: https://image.tmdb.org/t/p/w500/gajva2L0rPYkEWjzgFlBXCAVBE5.jpg
+  - id: arrival
+    titulo: Arrival
+    ano: 2016
+    tmdb_id: 329865
+    poster: https://image.tmdb.org/t/p/w500/pEzNVQfdzYDzVK0XqxERIw2x2se.jpg
+  legenda: |-
+    Blade Runner 2049 ou Arrival?
+
+    Dois filmes de Denis Villeneuve, uma escolha. Vote no uchoose.net e monte o seu ranking.
+
+    Fonte: TMDB (imagens e dados dos filmes)
+
+    #YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe
+- id: denis-villeneuve-dune-vs-prisoners
+  lista: denis-villeneuve
+  grade: ter 16/02/2027, 18:00
+  chapeu: Denis Villeneuve
+  filmes:
+  - id: dune
+    titulo: Dune
+    ano: 2021
+    tmdb_id: 438631
+    poster: https://image.tmdb.org/t/p/w500/v1tRXZ4JtD2Iv6fjkPvT4GiwslV.jpg
+  - id: prisoners
+    titulo: Prisoners
+    ano: 2013
+    tmdb_id: 146233
+    poster: https://image.tmdb.org/t/p/w500/uhviyknTT5cEQXbn6vWIqfM4vGm.jpg
+  legenda: |-
+    Dune ou Prisoners?
+
+    Dois filmes de Denis Villeneuve, uma escolha. Vote no uchoose.net e monte o seu ranking.
+
+    Fonte: TMDB (imagens e dados dos filmes)
+
+    #YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe
+- id: denis-villeneuve-sicario-vs-incendies
+  lista: denis-villeneuve
+  grade: qui 18/02/2027, 18:00
+  chapeu: Denis Villeneuve
+  filmes:
+  - id: sicario
+    titulo: Sicario
+    ano: 2015
+    tmdb_id: 273481
+    poster: https://image.tmdb.org/t/p/w500/lz8vNyXeidqqOdJW9ZjnDAMb5Vr.jpg
+  - id: incendies
+    titulo: Incendies
+    ano: 2010
+    tmdb_id: 46738
+    poster: https://image.tmdb.org/t/p/w500/yH6DAQVgbyj72S66gN4WWVoTjuf.jpg
+  legenda: |-
+    Sicario ou Incendies?
+
+    Dois filmes de Denis Villeneuve, uma escolha. Vote no uchoose.net e monte o seu ranking.
+
+    Fonte: TMDB (imagens e dados dos filmes)
+
+    #YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe
+- id: denis-villeneuve-enemy-vs-dune-part-two
+  lista: denis-villeneuve
+  grade: sáb 20/02/2027, 18:00
+  chapeu: Denis Villeneuve
+  filmes:
+  - id: enemy
+    titulo: Enemy
+    ano: 2014
+    tmdb_id: 181886
+    poster: https://image.tmdb.org/t/p/w500/vf40tyDRKZsBmaLsYeopzfFLzLx.jpg
+  - id: dune-part-two
+    titulo: 'Dune: Part Two'
+    ano: 2024
+    tmdb_id: 693134
+    poster: https://image.tmdb.org/t/p/w500/6izwz7rsy95ARzTR3poZ8H6c5pp.jpg
+  legenda: |-
+    Enemy ou Dune: Part Two?
+
+    Dois filmes de Denis Villeneuve, uma escolha. Vote no uchoose.net e monte o seu ranking.
+
+    Fonte: TMDB (imagens e dados dos filmes)
+
+    #YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe
+- id: denis-villeneuve-arrival-vs-dune
+  lista: denis-villeneuve
+  grade: seg 22/02/2027, 18:00
+  chapeu: Denis Villeneuve
+  filmes:
+  - id: arrival
+    titulo: Arrival
+    ano: 2016
+    tmdb_id: 329865
+    poster: https://image.tmdb.org/t/p/w500/pEzNVQfdzYDzVK0XqxERIw2x2se.jpg
+  - id: dune
+    titulo: Dune
+    ano: 2021
+    tmdb_id: 438631
+    poster: https://image.tmdb.org/t/p/w500/v1tRXZ4JtD2Iv6fjkPvT4GiwslV.jpg
+  legenda: |-
+    Arrival ou Dune?
+
+    Dois filmes de Denis Villeneuve, uma escolha. Vote no uchoose.net e monte o seu ranking.
+
+    Fonte: TMDB (imagens e dados dos filmes)
+
+    #YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe
+- id: denis-villeneuve-incendies-vs-blade-runner-2049
+  lista: denis-villeneuve
+  grade: qua 24/02/2027, 18:00
+  chapeu: Denis Villeneuve
+  filmes:
+  - id: incendies
+    titulo: Incendies
+    ano: 2010
+    tmdb_id: 46738
+    poster: https://image.tmdb.org/t/p/w500/yH6DAQVgbyj72S66gN4WWVoTjuf.jpg
+  - id: blade-runner-2049
+    titulo: Blade Runner 2049
+    ano: 2017
+    tmdb_id: 335984
+    poster: https://image.tmdb.org/t/p/w500/gajva2L0rPYkEWjzgFlBXCAVBE5.jpg
+  legenda: |-
+    Incendies ou Blade Runner 2049?
+
+    Dois filmes de Denis Villeneuve, uma escolha. Vote no uchoose.net e monte o seu ranking.
+
+    Fonte: TMDB (imagens e dados dos filmes)
+
+    #YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe
+- id: denis-villeneuve-prisoners-vs-enemy
+  lista: denis-villeneuve
+  grade: sex 26/02/2027, 18:00
+  chapeu: Denis Villeneuve
+  filmes:
+  - id: prisoners
+    titulo: Prisoners
+    ano: 2013
+    tmdb_id: 146233
+    poster: https://image.tmdb.org/t/p/w500/uhviyknTT5cEQXbn6vWIqfM4vGm.jpg
+  - id: enemy
+    titulo: Enemy
+    ano: 2014
+    tmdb_id: 181886
+    poster: https://image.tmdb.org/t/p/w500/vf40tyDRKZsBmaLsYeopzfFLzLx.jpg
+  legenda: |-
+    Prisoners ou Enemy?
+
+    Dois filmes de Denis Villeneuve, uma escolha. Vote no uchoose.net e monte o seu ranking.
+
+    Fonte: TMDB (imagens e dados dos filmes)
+
+    #YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe
+- id: denis-villeneuve-dune-part-two-vs-sicario
+  lista: denis-villeneuve
+  grade: dom 28/02/2027, 18:00
+  chapeu: Denis Villeneuve
+  filmes:
+  - id: dune-part-two
+    titulo: 'Dune: Part Two'
+    ano: 2024
+    tmdb_id: 693134
+    poster: https://image.tmdb.org/t/p/w500/6izwz7rsy95ARzTR3poZ8H6c5pp.jpg
+  - id: sicario
+    titulo: Sicario
+    ano: 2015
+    tmdb_id: 273481
+    poster: https://image.tmdb.org/t/p/w500/lz8vNyXeidqqOdJW9ZjnDAMb5Vr.jpg
+  legenda: |-
+    Dune: Part Two ou Sicario?
+
+    Dois filmes de Denis Villeneuve, uma escolha. Vote no uchoose.net e monte o seu ranking.
+
+    Fonte: TMDB (imagens e dados dos filmes)
+
+    #YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe

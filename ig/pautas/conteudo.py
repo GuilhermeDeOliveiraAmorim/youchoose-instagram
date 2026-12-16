@@ -18,6 +18,7 @@ OPCIONAIS = {
     "capa_pergunta.html": {"marca": None, "selo": None},
     "texto.html": {"texto": None, "itens": [], "nota": None},
     "cta.html": {"itens": []},
+    "duelo.html": {},
 }
 
 
@@ -84,6 +85,7 @@ LIMITES = {
     "capa_pergunta.html": {"pergunta": (72, 55), "selo.etiqueta": (40, 40), "selo.texto": (38, 38)},
     "texto.html": {"titulo": (44, 40), "texto": (220, 180), "texto com lista": (110, 60), "nota": (85, 75)},
     "cta.html": {"titulo": (40, 40), "texto": (120, 110)},
+    "duelo.html": {"titulo": (50, 50)},
 }
 CHAPEU = 30
 LEGENDA, HASHTAGS = 2200, 30
@@ -119,6 +121,8 @@ def _medir(tpl, c, reel):
         campos.append(("nota", c.get("nota"), lim["nota"][k]))
     elif tpl == "cta.html":
         campos += [("titulo", c["titulo"], lim["titulo"][k]), ("texto", c.get("texto"), lim["texto"][k])]
+    elif tpl == "duelo.html":
+        campos += [("titulo_a", c["titulo_a"], lim["titulo"][k]), ("titulo_b", c["titulo_b"], lim["titulo"][k])]
     return campos
 
 
@@ -129,12 +133,24 @@ def conferir_limites(onde, tpl, c, reel):
     except fonte.ErroFonte as e:
         raise fonte.ErroFonte(f"{onde}: {e} (conteudo/ESPEC.md, seção 4)") from None
     for campo, texto, teto in campos:
+        conferir_simbolos(f"{onde} ({tpl}): {campo}", texto)
         if texto and len(texto) > teto:
             raise fonte.ErroFonte(f"{onde} ({tpl}): {campo} com {len(texto)} caracteres, limite {teto} no "
                                   f"{'reel' if reel else 'feed'} (conteudo/ESPEC.md, seção 4); volta ao copywriter")
 
 
+PROIBIDOS = {"—": "travessão", "·": "ponto central (·)", "•": "bolinha (•)"}
+
+
+def conferir_simbolos(onde, texto):
+    """Nunca travessão nem ponto/círculo como separador de palavras ou frases."""
+    for simbolo, nome in PROIBIDOS.items():
+        if texto and simbolo in texto:
+            raise fonte.ErroFonte(f"{onde}: texto com {nome}; use vírgula, ponto, dois-pontos ou quebra de linha")
+
+
 def conferir_legenda(nome, texto):
+    conferir_simbolos(f"{nome}: legenda", texto)
     if len(texto) > LEGENDA:
         raise fonte.ErroFonte(f"{nome}: legenda com {len(texto)} caracteres, limite {LEGENDA}")
     n = len(re.findall(r"(?<!\w)#\w", texto))
