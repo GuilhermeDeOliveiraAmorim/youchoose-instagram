@@ -1,0 +1,26 @@
+{
+  "id": "2026-lider_lista-nolan-2026-12-21",
+  "pauta": "lider_lista",
+  "temporada": 2026,
+  "rodada": null,
+  "formato": "carrossel",
+  "imagens": [
+    "01.jpg",
+    "02.jpg"
+  ],
+  "alt_text": [
+    "Pódio do ranking de Nolan Movies: 1º Interstellar, 2º The Dark Knight, 3º Inception.",
+    "Chamada para votar no uchoose.net."
+  ],
+  "agendado_para": "2026-12-22T12:00:00-03:00",
+  "expira_em": null,
+  "legenda": "Quem lidera o ranking de Nolan Movies agora?\n\n1º Interstellar\n2º The Dark Knight\n3º Inception\n\nÉ o ranking de todo mundo, e ele muda a cada voto. Vote nos duelos do uchoose.net.\n\nFonte: TMDB (imagens e dados dos filmes)\n\n#YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe",
+  "gerado_em": "2026-12-21T17:40:00-03:00",
+  "origem": {
+    "conteudo": "conteudo/lider_lista.yaml",
+    "retrato": "nolan-2026-12-21",
+    "coletado_em": "2026-12-21T17:40:10.085346-03:00",
+    "fonte_imagens": "TMDB"
+  },
+  "depende_de": null
+}
