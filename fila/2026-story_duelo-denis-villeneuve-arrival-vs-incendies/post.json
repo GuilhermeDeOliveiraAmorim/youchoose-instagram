@@ -1,0 +1,23 @@
+{
+  "id": "2026-story_duelo-denis-villeneuve-arrival-vs-incendies",
+  "pauta": "story_duelo",
+  "temporada": 2026,
+  "rodada": null,
+  "formato": "story",
+  "imagens": [
+    "01.jpg"
+  ],
+  "alt_text": [
+    "Story de duelo: Arrival (2016) contra Incendies (2010). Vote na enquete e no uchoose.net."
+  ],
+  "agendado_para": "2027-01-05T18:30:00-03:00",
+  "expira_em": "2027-01-06T18:30:00-03:00",
+  "legenda": "",
+  "gerado_em": "2026-12-16T15:20:00-03:00",
+  "origem": {
+    "conteudo": "conteudo/duelo_filmes.yaml",
+    "duelo": "denis-villeneuve-arrival-vs-incendies",
+    "fonte_imagens": "TMDB"
+  },
+  "depende_de": null
+}

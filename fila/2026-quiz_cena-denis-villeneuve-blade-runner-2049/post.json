@@ -1,0 +1,27 @@
+{
+  "id": "2026-quiz_cena-denis-villeneuve-blade-runner-2049",
+  "pauta": "quiz_cena",
+  "temporada": 2026,
+  "rodada": null,
+  "formato": "carrossel",
+  "imagens": [
+    "01.jpg",
+    "02.jpg",
+    "03.jpg"
+  ],
+  "alt_text": [
+    "Cena de um filme de Denis Villeneuve para adivinhar. Lançado em 2017. O título tem 11 letras.",
+    "Resposta: Blade Runner 2049 (2017), cartaz do filme.",
+    "Chamada para votar no uchoose.net."
+  ],
+  "agendado_para": "2027-01-18T19:00:00-03:00",
+  "expira_em": null,
+  "legenda": "Qual é o filme?\n\nLançado em 2017. O título tem 11 letras. É um filme de Denis Villeneuve. A resposta está no próximo slide.\n\nVote nos duelos do uchoose.net e ajude a montar o ranking de todo mundo.\n\nFonte: TMDB (imagens e dados dos filmes)\n\n#YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe",
+  "gerado_em": "2026-12-16T15:29:00-03:00",
+  "origem": {
+    "conteudo": "conteudo/quiz_cena.yaml",
+    "quiz": "denis-villeneuve-blade-runner-2049",
+    "fonte_imagens": "TMDB"
+  },
+  "depende_de": null
+}

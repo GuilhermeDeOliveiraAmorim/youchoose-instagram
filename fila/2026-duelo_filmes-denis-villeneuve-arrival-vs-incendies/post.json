@@ -1,0 +1,25 @@
+{
+  "id": "2026-duelo_filmes-denis-villeneuve-arrival-vs-incendies",
+  "pauta": "duelo_filmes",
+  "temporada": 2026,
+  "rodada": null,
+  "formato": "carrossel",
+  "imagens": [
+    "01.jpg",
+    "02.jpg"
+  ],
+  "alt_text": [
+    "Duelo de filmes: Arrival (2016) contra Incendies (2010), lado a lado.",
+    "Chamada para votar no uchoose.net."
+  ],
+  "agendado_para": "2027-01-05T18:00:00-03:00",
+  "expira_em": null,
+  "legenda": "Arrival ou Incendies?\n\nDois filmes de Denis Villeneuve, uma escolha. Vote no uchoose.net e ajude a montar o ranking de todo mundo.\n\nFonte: TMDB (imagens e dados dos filmes)\n\n#YouChoose #Filmes #Cinema #Ranking #QualFilmeVoceEscolhe",
+  "gerado_em": "2026-12-16T15:23:00-03:00",
+  "origem": {
+    "conteudo": "conteudo/duelo_filmes.yaml",
+    "duelo": "denis-villeneuve-arrival-vs-incendies",
+    "fonte_imagens": "TMDB"
+  },
+  "depende_de": null
+}
